@@ -8,6 +8,8 @@ Silver is a service for automatic billing. It's focus is subscribing __customers
 * `(string) name`: Display name of the plan.
 * `(positive int) trial_period_days = NULL`: Number of trial period days granted when subscribing a customer to this plan. `NULL` if the plan has no trial period.
 * `(list) metered_features`: A list of plan's [metered features](#metered-feature-definition).
+* `(positive int) due_days`: Due days for generated invoice.
+* `(positive int) generate_after = 0`: Number of seconds to wait after current billing cycle ends before generating the invoice. This can be used to allow systems to finish updating feature counters.
 
 ##### metered feature definition:
 It's a feature of which a number of units can be added during billing cycle. At the end of the billing cycle, it's calculated by multiplying `price_per_unit` and the number of reported units. An example of metered feature is `bandwidth`. A metered feature has the following structure.
@@ -43,3 +45,9 @@ It's a feature of which a number of units can be added during billing cycle. At 
     * `on_trial`: The subscription is on trial period.
     * `canceled`: The subscription is scheduled to be canceled at the end of the current period.
     * `ended`: The subscription is ended due to upgrade, cancellation or being unpaid.
+
+##### invoice definition: TBA
+##### invoice entry definition: TBA
+##### coupon definition: TBA
+##### discount definition: TBA
+##### credits definition: TBA
