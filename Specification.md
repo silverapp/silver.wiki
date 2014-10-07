@@ -10,7 +10,7 @@ Silver is a service for automatic billing. It's focus is subscribing __customers
 * `(list) metered_features`: A list of plan's [metered features](#metered-feature-definition).
 
 ##### metered feature definition:
-It's a feature of which an unbounded number of units can be added. At the end of the billing cycle, it's calculated by multiplying `price_per_unit` and the number of reported units. An example of metered feature is `bandwidth`. A metered feature has the following structure.
+It's a feature of which a number of units can be added during billing cycle. At the end of the billing cycle, it's calculated by multiplying `price_per_unit` and the number of reported units. An example of metered feature is `bandwidth`. A metered feature has the following structure.
 * `(string) name`: The feature name.
 * `(decimal) price_per_unit = 0.0000`: The price per unit.
 * `(decimal) included_units = 0.0000`: The number of included units per plan interval.
