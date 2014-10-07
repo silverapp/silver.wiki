@@ -1,4 +1,4 @@
-Silver is a service for automatic billing. It is subscribing __customers__ to __plans__ and creates automatic __invoice entries__ .
+Silver is a service for automatic billing. It assigns __customers__ to __plans__ and creates automatic __invoice entries__ .
 
 ##### plan definition:
 * `(string) interval = 'month'`: One of `day`, `week`, `month` or `year`. The frequency with which a subscription should be billed.
