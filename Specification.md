@@ -46,7 +46,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
     * `canceled`: The subscription is scheduled to be canceled at the end of the current period.
     * `ended`: The subscription is ended due to upgrade, cancellation or being unpaid.
 
-###### upsdate subscription metered feature
+###### update subscription metered feature
 ```
 PATCH /subscription/:id/:metered_feature_id
 {
