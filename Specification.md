@@ -48,7 +48,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 
 ###### upsdate subscription metered feature
 ```
-PATCH /subscription/:id/:metered_fature_id
+PATCH /subscription/:id/:metered_feature_id
 {
     timestamp: 12325453,
     count: 12345.000
