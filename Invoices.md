@@ -1,0 +1,161 @@
+For resource definition check out [Resources](Resources#invoice) page.
+
+1. [Create an invoice](#create-an-invoice)
+2. [Update an invoice](#update-an-invoice)
+3. [Delete an invoice](#delete-an-invoice)
+4. [Add an entry to an invoice](#add-an-entry-to-an-invoice)
+5. [Delete an entry from an invoice](#delete-an-entry-from-an-invoice)
+6. [Update an entry on an invoice](#update-an-entry-on-an-invoice)
+7. [Issue an invoice](#issue-an-invoice)
+8. [Pay an invoice](#pay-an-invoice)
+9. [Cancel an invoice](#cancel-an-invoice)
+
+##### Create an invoice
+```
+PUT /invoices
+{
+    'due_date': '2014-10-06',
+    'issue_date': '2014-10-01',
+    'customer': 'https://api.example.com/customers/32',
+    'billing_details': {
+        'name': 'John Doe',
+        'company': 'ACME Inc.',
+        'address_1': 'Funny Road no.4',
+        'address_2': null,
+        'country': 'US',
+        'city': 'Wilmington',
+        'state': 'Delaware',
+        'zip_code': 9000,
+        'extra': 'Tax exempt due to XXX'
+    },
+    'entries': [
+        {
+            'description': 'Hydrogen Monthly Subscription for October 2014',
+            'unit': 'subscription',
+            'quantity': 1,
+            'unit_price': 150,
+            'product_code': 'hydrogen-subscription',
+            'start_date': '2014-10-01',
+            'end_date': '2014-10-31',
+            'prorated': False
+        },
+        {
+            'description': 'Prorated PageViews for September 2014',
+            'unit': '100k pageviews',
+            'quantity': 5.4,
+            'unit_price': 10,
+            'product_code': 'page-views',
+            'start_date': '2014-09-16',
+            'end_date': '2014-09-30',
+            'prorated': True
+        }
+    ]
+    'sales_tax_percent': 24,
+    'sales_tax_name': 'VAT',
+    'currency': 'USD'
+}
+```
+
+##### Update an invoice
+_NOTE_: Modifying an invoice is only possible when it's in `draft` state. Also, take note that the invoice state is not updatable through this method.
+```
+PUT /invoices/:id
+PATCH /invoices/:id
+{
+    'due_date': '2014-10-06',
+    'issue_date': '2014-10-01',
+    'customer': 'https://api.example.com/customers/32',
+    'billing_details': {
+        'name': 'John Doe',
+        'company': 'ACME Inc.',
+        'address_1': 'Funny Road no.4',
+        'address_2': null,
+        'country': 'US',
+        'city': 'Wilmington',
+        'state': 'Delaware',
+        'zip_code': 9000,
+        'extra': 'Tax exempt due to XXX'
+    },
+    'sales_tax_percent': 24,
+    'sales_tax_name': 'VAT',
+    'currency': 'USD'
+}
+```
+
+##### Add an entry to an invoice
+_NOTE_: Adding an entry is only possible when the invoice is in `draft` state.
+```
+PUT /invoices/:id/entries
+{
+    'description': 'Hydrogen Monthly Subscription for October 2014',
+    'unit': 'subscription',
+    'quantity': 1,
+    'unit_price': 150,
+    'product_code': 'hydrogen-subscription',
+    'start_date': '2014-10-01',
+    'end_date': '2014-10-31',
+    'prorated': False
+}
+```
+
+##### Update an entry on an invoice
+_NOTE_: Updating an entry is only possible when the invoice is in `draft` state.
+```
+PUT /invoices/:id/entries/:entry_id
+{
+    'description': 'Hydrogen Monthly Subscription for October 2014',
+    'unit': 'subscription',
+    'quantity': 1,
+    'unit_price': 150,
+    'product_code': 'hydrogen-subscription',
+    'start_date': '2014-10-01',
+    'end_date': '2014-10-31',
+    'prorated': False
+}
+```
+
+##### Delete an entry from an invoice
+_NOTE_: Deleting an entry is only possible when the invoice is in `draft` state.
+```
+DELETE /invoices/:id/entries/:entry_id
+```
+
+##### Issue an invoice
+The invoice must be in the `draft` state.
+Issuing an invoice follows this steps:
+* When `issue_date` is specified, the invoice's `issue_date` is set to this value. If it's not and the invoice has no `issue_date` set, it it set to the current date. 
+* If `due_date` is specified it overwrites the invoice's `due_date`
+* If the invoice has no `billing_details` set, it copies the `billing_details` from the customer. The same goes with `sales_tax_percent` and `sales_tax_name`
+* It set's the invoice status to `issued`
+
+```
+PATCH /invoices/:id/issue
+{
+    'issue_date': '2014-10-01',
+    'due_date': '2014-10-06'
+}
+```
+
+##### Pay an invoice
+The invoice must be in the `issued` state.
+Paying an invoice follows this steps:
+* If `paid_date` is specified, set the invoice `paid_date` to this value, else set the invoice `paid_date` to the current date
+* Sets the invoice status to `paid`
+```
+PATCH /invoices/:id/paid
+{
+    'paid_date': '2014-10-04'
+}
+```
+
+##### Cancel an invoice
+The invoice must be in the `issued` state.
+Cancelling an invoice follows this steps:
+* If `cancel_date` is specified, set the invoice `cancel_date` to this value, else set the invoice `cancel_date` to the current date
+* Sets the invoice status to `paid`
+```
+PATCH /invoices/:id/paid
+{
+    'cancel_date': '2014-10-04'
+}
+```
