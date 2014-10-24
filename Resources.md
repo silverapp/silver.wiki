@@ -62,7 +62,16 @@ It's a feature of which a number of units can be added during billing cycle. At 
     * `canceled`: The invoice has been canceled.
 
 
-##### invoice entry: TBA
+##### invoice entry:
+* `(string) description`: The invoice entry description.
+* `(string) unit`: The invoice entry unit.
+* `(decimal) quantity = 1.0000`: The invoice entry quantity.
+* `(decimal) unit_price`: The price per unit.
+* `(string) product_code = NULL`: An eventual product code.
+* `(date) start_date = NULL`: If the invoice entry applies to an eventual date range, like a metered feature bucket, the start date of that range
+* `(date) end_date = NULL`: The same as `start_date` but for the ranges end date.
+* `(boolean) prorated = False`: This entry is a result of a proration, like for example the first half-month.
+
 ##### coupon: TBA
 ##### discount: TBA
 ##### credits: TBA
