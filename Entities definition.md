@@ -1,6 +1,4 @@
-Silver is a service for automatic billing. It assigns __customers__ to __plans__ and creates automatic __invoice entries__ .
-
-##### plan definition:
+##### plan:
 * `(string) interval = 'month'`: One of `day`, `week`, `month` or `year`. The frequency with which a subscription should be billed.
 * `(positive int) interval_count = 1`: The number of intervals (specified in the interval property) between each subscription billing. For example, `interval=month` and `interval_count=3` bills every 3 months.
 * `(decimal) amount = 0.0000`: The amount in the specified currency to be charged on the interval specified.
@@ -11,13 +9,13 @@ Silver is a service for automatic billing. It assigns __customers__ to __plans__
 * `(positive int) due_days`: Due days for generated invoice.
 * `(positive int) generate_after = 0`: Number of seconds to wait after current billing cycle ends before generating the invoice. This can be used to allow systems to finish updating feature counters.
 
-##### metered feature definition:
+##### metered feature:
 It's a feature of which a number of units can be added during billing cycle. At the end of the billing cycle, it's calculated by multiplying `price_per_unit` and the number of reported units. An example of metered feature is `bandwidth`. A metered feature has the following structure.
 * `(string) name`: The feature name.
 * `(decimal) price_per_unit = 0.0000`: The price per unit.
 * `(decimal) included_units = 0.0000`: The number of included units per plan interval.
 
-##### customer definition:
+##### customer:
 * `(string) customer_reference`: It's a reference to be passed between silver and clients. It usually points to an account ID.
 * `(hash) billing_details`: An hash consisting of billing information. None are mandatory and all will show up on the invoice.
   * `(string) name`: The name to be used for billing purposes.
@@ -32,7 +30,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
 * `(boolean) consolidated_billing = False`: A flag indicating [consolidated billing](Consolidated Billing).
 
-##### subscription definition:
+##### subscription:
 * `(plan) plan`: The plan the customer is subscribed to.
 * `(customer) customer`: Customer who is subscribed to the plan.
 * `(timestamp) trial_end = NULL`: The date at which the trial ends. If set, overrides the computed trial end date from the plan.
@@ -46,18 +44,8 @@ It's a feature of which a number of units can be added during billing cycle. At 
     * `canceled`: The subscription is scheduled to be canceled at the end of the current period.
     * `ended`: The subscription is ended due to upgrade, cancellation or being unpaid.
 
-###### update subscription metered feature
-```
-PATCH /subscription/:id/:metered_feature_id
-{
-    timestamp: 12325453,
-    count: 12345.000
-    update_type: 'absolute' / 'relative'
-}
-```
-
-##### invoice definition: TBA
-##### invoice entry definition: TBA
-##### coupon definition: TBA
-##### discount definition: TBA
-##### credits definition: TBA
+##### invoice: TBA
+##### invoice entry: TBA
+##### coupon: TBA
+##### discount: TBA
+##### credits: TBA
