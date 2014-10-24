@@ -1,6 +1,6 @@
 For resource definition check out [Resources](Resources#plan) page.
 
-1. [List all customers](#list-all-customers)
+1. [List all plans](#list-all-plans)
 2. [Create a plan](#create-plan)
 3. [Update a plan](#update-plan)
 4. [Disable](#disable-plan)
