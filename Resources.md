@@ -57,7 +57,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(string) currency`: Currency in which the invoice is issued.
 * `(string) state = 'draft'`: The state an invoice is in. Can be one of the following:
     * `draft`: This is the invoice initial state. In this state, the invoice can be modified.
-    * `issued`: The invoice is issued. In this state, the invoice cannot be modified anymore and it's waiting to be either paid or canceled. When switching to this state, the customer's `billing_details` are copied into `billing_details`
+    * `issued`: The invoice is issued. In this state, the invoice cannot be modified anymore and it's waiting to be either paid or canceled. When switching to this state, the customer's `billing_details` are copied into `billing_details` and `issued_date` is set.
     * `paid`: The invoice has been paid.
     * `canceled`: The invoice has been canceled.
 
