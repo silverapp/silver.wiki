@@ -1,3 +1,17 @@
+Resources:
+
+1. [Plan](#plan)
+2. [Metered feature](#metered-feature)
+3. [Customer](#customer)
+4. [Subscription](#subscription)
+5. [Invoice](#invoice)
+6. [Invoice entry](#invoice-entry)
+7. [Coupon](#coupon)
+8. [Discount](#discount)
+9. [Credit](#credit)
+
+---
+
 ##### plan:
 * `(string) interval = 'month'`: One of `day`, `week`, `month` or `year`. The frequency with which a subscription should be billed.
 * `(positive int) interval_count = 1`: The number of intervals (specified in the interval property) between each subscription billing. For example, `interval=month` and `interval_count=3` bills every 3 months.
@@ -47,8 +61,10 @@ It's a feature of which a number of units can be added during billing cycle. At 
     * `ended`: The subscription is ended due to upgrade, cancellation or being unpaid.
 
 ##### invoice:
-* `(date) due_date`: The due date of the invoice.
-* `(date) issued_date`: The invoice issue date.
+* `(date) due_date = NULL`: The due date of the invoice.
+* `(date) issued_date = NULL`: The invoice issue date.
+* `(date) paid_date = NULL`: The invoice paid date.
+* `(date) cancel_date = NULL`: The invoice canceled date.
 * `(customer) customer`: The invoice customer.
 * `(invoice_entry list) entries`: Invoice entry.
 * `(hash) billing_details = NULL`: The billing details the invoice was issued with. It is used for freezing the billing details once the invoice has been issued.
@@ -72,6 +88,9 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(date) end_date = NULL`: The same as `start_date` but for the ranges end date.
 * `(boolean) prorated = False`: This entry is a result of a proration, like for example the first half-month.
 
-##### coupon: TBA
-##### discount: TBA
-##### credits: TBA
+##### coupon:
+TBA
+##### discount:
+TBA
+##### credits:
+TBA
