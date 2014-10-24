@@ -8,6 +8,8 @@
 * `(list) metered_features`: A list of plan's [metered features](#metered-feature-definition).
 * `(positive int) due_days`: Due days for generated invoice.
 * `(positive int) generate_after = 0`: Number of seconds to wait after current billing cycle ends before generating the invoice. This can be used to allow systems to finish updating feature counters.
+* `(boolean) enabled = True`: Whenever to accept subscriptions
+* `(boolean) private = False`: This is a private plan (eg. one made specifically for one customer).
 
 ##### metered feature:
 It's a feature of which a number of units can be added during billing cycle. At the end of the billing cycle, it's calculated by multiplying `price_per_unit` and the number of reported units. An example of metered feature is `bandwidth`. A metered feature has the following structure.
