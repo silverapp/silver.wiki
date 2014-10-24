@@ -24,12 +24,14 @@ Resources:
 * `(positive int) generate_after = 0`: Number of seconds to wait after current billing cycle ends before generating the invoice. This can be used to allow systems to finish updating feature counters.
 * `(boolean) enabled = True`: Whenever to accept subscriptions
 * `(boolean) private = False`: This is a private plan (eg. one made specifically for one customer).
+* `(string) product_code`: The product code for this plan.
 
 ##### metered feature:
 It's a feature of which a number of units can be added during billing cycle. At the end of the billing cycle, it's calculated by multiplying `price_per_unit` and the number of reported units. An example of metered feature is `bandwidth`. A metered feature has the following structure.
 * `(string) name`: The feature name.
 * `(decimal) price_per_unit = 0.0000`: The price per unit.
 * `(decimal) included_units = 0.0000`: The number of included units per plan interval.
+* `(string) product_code`: The product code for this features.
 
 ##### customer:
 * `(string) customer_reference`: It's a reference to be passed between silver and clients. It usually points to an account ID.
