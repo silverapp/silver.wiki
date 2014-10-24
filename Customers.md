@@ -1,59 +1,47 @@
 For resource definition check out [Resources](Resources#customer) page.
 
-1. [List all plans](#list-all-plans)
-2. [Create a plan](#create-plan)
-3. [Update a plan](#update-plan)
-4. [Disable](#disable-plan)
-5. [Add metered feature](#add-metered-feature)
+1. [List all customers](#list-all-customers)
+2. [Create new customer](#create-new-customer)
+3. [Update a customer](#update-a-customer)
+4. [Delete a customer](#customer-delete)
 
-##### List all plans
-By default this should list all `public` and `enabled` plans. Including the argument `private=true` this list includes private plans and by including `disabled=true` adds disabled plans as well.
+##### List all customers
+By default this lists all customers. Specifying parameter `overdue=true` lists all customers which have overdue invoices. Specifying parameter `overdue=X` list all customers which have overdue invoices for more than X days. Specifying `deleted=true` gets all customers, including deleted ones.
 
-The [list cursor](API#listing) is the `plan id`.
 ```
-GET /plans
+GET /customers
 ```
 
-##### Create a plan
+##### Create new customer
 ```
-PUT /plans
+PUT /customers
 {
-    'name': 'Hydrogen',
-    'interval': 'month',
-    'interval_count': 1,
-    'amount': 150,
-    'currency': 'USD',
-    'trial_period_days': 15,
-    'metered_features': [
-        {
-            'name': '100k PageViews',
-            'price_per_unit': 10,
-            'included_units': 5
-        }
-    ],
-    'due_days': 10,
-    'generate_after': 86400
+    'customer_reference': '5',
+    'billing_details': {
+        'name': 'John Doe',
+        'company': 'ACME Inc.',
+        'address_1': 'Funny Road no.4',
+        'address_2': null,
+        'country': 'US',
+        'city': 'Wilmington',
+        'state': 'Delaware',
+        'zip_code': 9000,
+        'extra': 'Tax exempt due to XXX'
+    },
+    'sales_tax_percent': 24,
+    'sales_tax_name': 'VAT'
 }
 ```
 
-##### Update a plan
-Only `name`, `generate_after` and `due_days` are editable through API.
+##### Update a customer
+All customer fields are editable. User `PATCH` for partial update and `POST` for full update.
 ```
-PATCH /plans/:id
-```
-
-##### Disable plan
-Plans cannot be actually deleted through API but only through the admin interface. They can be only disabled by API and this is what the `DELETE` verb should do.
-```
-DELETE /plans/:id
+PATCH /customers/:id
+POST /customers/:id
 ```
 
-##### Add metered feature
+##### Delete a customer
+Customer deletion is actually a soft delete. Deleting a customer automatically cancels that customer's subscriptions.
 ```
-PUT /plans/:id/metered_features
-{
-    'name': 'Domains',
-    'price_per_unit': 35,
-    'included_units': 1
-}
+DELETE /customers/:id
 ```
