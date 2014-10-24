@@ -30,7 +30,6 @@ It's a feature of which a number of units can be added during billing cycle. At 
   * `(string) extra`: Extra information to display on the invoice (markdown formatted).
 * `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the invoice.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
-* `(boolean) consolidated_billing = False`: A flag indicating [consolidated billing](Consolidated Billing).
 
 ##### subscription:
 * `(plan) plan`: The plan the customer is subscribed to.
