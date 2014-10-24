@@ -5,7 +5,7 @@
 * `(string) currency`: Currency in which subscription will be charged.
 * `(string) name`: Display name of the plan.
 * `(positive int) trial_period_days = NULL`: Number of trial period days granted when subscribing a customer to this plan. `NULL` if the plan has no trial period.
-* `(list) metered_features`: A list of plan's [metered features](#metered-feature-definition).
+* `(metered_feature list) metered_features`: A list of plan's [metered features](#metered-feature).
 * `(positive int) due_days`: Due days for generated invoice.
 * `(positive int) generate_after = 0`: Number of seconds to wait after current billing cycle ends before generating the invoice. This can be used to allow systems to finish updating feature counters.
 * `(boolean) enabled = True`: Whenever to accept subscriptions
@@ -22,6 +22,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(hash) billing_details`: An hash consisting of billing information. None are mandatory and all will show up on the invoice.
   * `(string) name`: The name to be used for billing purposes.
   * `(string) company`: Company to issue invoices to.
+  * `(string) email`: Customer email
   * `(string) address_1`:
   * `(string) address_2`:
   * `(string) country`:
@@ -37,7 +38,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(date) trial_end_date = NULL`: The date at which the trial ends. If set, overrides the computed trial end date from the plan.
 * `(date) start_date`: The starting date for the subscription
 * `(date) ended_at`: If the subscription has ended (either because it was canceled or because the customer was switched to a subscription to a new plan), the date the subscription ended
-* `(string) state = 'active'`: The state the subscription is in. Can be one of the following
+* `(string) state = 'active'`: The state the subscription is in. Can be one of the following:
     * `inactive`: Subscriptions in this state need to be activated for example by a human review. In this state they will not generate any invoices nor accept any updates to metered features. If not set, the `trial_end` date is set by switching the subscription to `active` state. Also, the `start_date` must be specified when switching from `inactive` to `active`.
     * `active`: Subscriptions in this state generate invoices as normal.
     * `past_due`: This subscription is linked to unpaid invoices which are past due.
@@ -45,7 +46,22 @@ It's a feature of which a number of units can be added during billing cycle. At 
     * `canceled`: The subscription is scheduled to be canceled at the end of the current period.
     * `ended`: The subscription is ended due to upgrade, cancellation or being unpaid.
 
-##### invoice: TBA
+##### invoice:
+* `(date) due_date`: The due date of the invoice.
+* `(date) issued_date`: The invoice issue date.
+* `(customer) customer`: The invoice customer.
+* `(invoice_entry list) entries`: Invoice entry.
+* `(hash) billing_details = NULL`: The billing details the invoice was issued with. It is used for freezing the billing details once the invoice has been issued.
+* `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the invoice.
+* `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
+* `(string) currency`: Currency in which the invoice is issued.
+* `(string) state = 'draft'`: The state an invoice is in. Can be one of the following:
+    * `draft`: This is the invoice initial state. In this state, the invoice can be modified.
+    * `issued`: The invoice is issued. In this state, the invoice cannot be modified anymore and it's waiting to be either paid or canceled. When switching to this state, the customer's `billing_details` are copied into `billing_details`
+    * `paid`: The invoice has been paid.
+    * `canceled`: The invoice has been canceled.
+
+
 ##### invoice entry: TBA
 ##### coupon: TBA
 ##### discount: TBA
