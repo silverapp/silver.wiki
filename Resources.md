@@ -34,7 +34,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 ##### subscription:
 * `(plan) plan`: The plan the customer is subscribed to.
 * `(customer) customer`: Customer who is subscribed to the plan.
-* `(timestamp) trial_end = NULL`: The date at which the trial ends. If set, overrides the computed trial end date from the plan.
+* `(timestamp) trial_end_date = NULL`: The date at which the trial ends. If set, overrides the computed trial end date from the plan.
 * `(timestamp) start_date`: The starting date for the subscription
 * `(timestamp) ended_at`: If the subscription has ended (either because it was canceled or because the customer was switched to a subscription to a new plan), the date the subscription ended
 * `(string) state = 'active'`: The state the subscription is in. Can be one of the following
