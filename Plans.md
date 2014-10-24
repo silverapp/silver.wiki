@@ -1,6 +1,6 @@
 For resource definition check out [Resources](Resources#plan) page.
 
-1. [List all plans](#list-all-plans)
+1. [List all customers](#list-all-customers)
 2. [Create a plan](#create-plan)
 3. [Update a plan](#update-plan)
 4. [Disable](#disable-plan)
@@ -8,7 +8,6 @@ For resource definition check out [Resources](Resources#plan) page.
 
 ##### List all plans
 By default this should list all `public` and `enabled` plans. Including the argument `private=true` this list includes private plans and by including `disabled=true` adds disabled plans as well.
-
 ```
 GET /plans
 ```
