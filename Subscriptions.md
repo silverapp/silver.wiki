@@ -6,6 +6,7 @@ For resource definition check out [Resources](Resources#subscription) page.
 4. [Cancelling a subscription](#cancelling-a-subscription)
 5. [Reactivate a subscription](#reactivate-a-subscription)
 6. [Update subscription metered feature](#update-subscription-metered-feature)
+7. [Extend trial period](#extend-trial-period)
 
 ##### Creating a subscription
 ```
