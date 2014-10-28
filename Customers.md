@@ -20,6 +20,7 @@ PUT /customers
     'billing_details': {
         'name': 'John Doe',
         'company': 'ACME Inc.',
+        'email': 'johndoe@acme.inc',
         'address_1': 'Funny Road no.4',
         'address_2': null,
         'country': 'US',
