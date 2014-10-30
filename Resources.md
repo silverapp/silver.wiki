@@ -9,6 +9,7 @@ Resources:
 7. [Coupon](#coupon)
 8. [Discount](#discount)
 9. [Credit](#credit)
+10. [Offer](#offer)
 
 ---
 
@@ -92,6 +93,8 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(date) end_date = NULL`: The same as `start_date` but for the ranges end date.
 * `(boolean) prorated = False`: This entry is a result of a proration, like for example the first half-month.
 
+##### offer:
+TBA 
 ##### coupon:
 TBA
 ##### discount:
