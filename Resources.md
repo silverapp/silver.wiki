@@ -47,6 +47,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
   * `(string) extra`: Extra information to display on the invoice (markdown formatted).
 * `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the invoice.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
+* `tax_rate_name`: 
 
 ##### subscription:
 * `(plan) plan`: The plan the customer is subscribed to.
@@ -78,6 +79,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
     * `issued`: The invoice is issued. In this state, the invoice cannot be modified anymore and it's waiting to be either paid or canceled. When switching to this state, the customer's `billing_details` are copied into `billing_details` and `issued_date` is set.
     * `paid`: The invoice has been paid.
     * `canceled`: The invoice has been canceled.
+    * `past_due`:
 
 
 ##### invoice entry:
