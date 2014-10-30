@@ -8,8 +8,8 @@ Resources:
 6. [Invoice entry](#invoice-entry)
 7. [Coupon](#coupon)
 8. [Discount](#discount)
-9. [Credit](#credit)
-10. [Offer](#offer)
+9. [Offer](#offer)
+10. [Provider](#provider)
 
 ---
 
@@ -49,6 +49,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the invoice.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
 * `tax_rate`: 
+* `credit`:
 
 ##### subscription:
 * `(plan) plan`: The plan the customer is subscribed to.
@@ -94,7 +95,9 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(boolean) prorated = False`: This entry is a result of a proration, like for example the first half-month.
 
 ##### offer:
-TBA 
+
+##### provider:
+ 
 ##### coupon:
 TBA
 ##### discount:
