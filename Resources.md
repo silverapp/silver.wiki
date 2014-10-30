@@ -47,7 +47,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
   * `(string) extra`: Extra information to display on the invoice (markdown formatted).
 * `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the invoice.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
-* `tax_rate_name`: 
+* `tax_rate`: 
 
 ##### subscription:
 * `(plan) plan`: The plan the customer is subscribed to.
