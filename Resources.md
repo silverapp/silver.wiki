@@ -2,14 +2,15 @@ Resources:
 
 1. [Plan](#plan)
 2. [Metered feature](#metered-feature)
-3. [Customer](#customer)
-4. [Subscription](#subscription)
-5. [Invoice](#invoice)
-6. [Invoice entry](#invoice-entry)
-7. [Coupon](#coupon)
-8. [Discount](#discount)
-9. [Offer](#offer)
-10. [Provider](#provider)
+3. [Add-on feature](#add-on-feature)
+4. [Customer](#customer)
+5. [Subscription](#subscription)
+6. [Invoice](#invoice)
+7. [Invoice entry](#invoice-entry)
+8. [Coupon](#coupon)
+9. [Discount](#discount)
+10. [Offer](#offer)
+11. [Provider](#provider)
 
 ---
 
@@ -33,6 +34,8 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(decimal) price_per_unit = 0.0000`: The price per unit.
 * `(decimal) included_units = 0.0000`: The number of included units per plan interval.
 * `(string) product_code`: The product code for this features.
+
+##### add-on feature:
 
 ##### customer:
 * `(string) customer_reference`: It's a reference to be passed between silver and clients. It usually points to an account ID.
