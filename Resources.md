@@ -22,6 +22,7 @@ Resources:
 * `(string) name`: Display name of the plan.
 * `(positive int) trial_period_days = NULL`: Number of trial period days granted when subscribing a customer to this plan. `NULL` if the plan has no trial period.
 * `(metered_feature list) metered_features`: A list of plan's [metered features](#metered-feature).
+* `(add-on-feature list) add_on_features`: A list containing the plan's [add-on features](#add-on-feature).
 * `(positive int) due_days`: Due days for generated invoice.
 * `(positive int) generate_after = 0`: Number of seconds to wait after current billing cycle ends before generating the invoice. This can be used to allow systems to finish updating feature counters.
 * `(boolean) enabled = True`: Whenever to accept subscriptions
