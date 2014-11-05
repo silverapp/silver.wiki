@@ -55,7 +55,7 @@ It's a feature that can be or cannot be added to a plan (on/off feature).
   * `(string) extra`: Extra information to display on the invoice (markdown formatted).
 * `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the invoice.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
-* `(add-on-offer) offer = NULL`: A custom-made [offer](#offer), consisting of a selection of plans.  
+* `(add-on-offer) offer = NULL`: A custom-made [offer](#offer).  
 * `credit`:
 
 
