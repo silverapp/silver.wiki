@@ -36,6 +36,9 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(string) product_code`: The product code for this features.
 
 ##### add-on feature:
+It's a feature that can be or cannot be added to a plan (on/off feature).
+* `(string) name`: The feature's name. 
+* `(string) description`: The feature's description.  
 
 ##### customer:
 * `(string) customer_reference`: It's a reference to be passed between silver and clients. It usually points to an account ID.
