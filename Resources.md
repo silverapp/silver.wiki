@@ -107,6 +107,16 @@ It aggregates a list of plans which will be associated with a user. If a user do
 * `(plan list) plans`: The list of plans included in the offer.
 
 ##### provider:
+* `(string) name`: The name of the provider.
+* `(string) email = NULL`: The e-mail address of the provider.
+* `(string) address_1 = NULL`:
+* `(string) address_2 = NULL`:
+* `(string) country = NULL`:
+* `(string) city = NULL`:
+* `(string) zip_code = NULL`:
+* `(string) extra = NULL`: Extra information to display on the invoice (markdown formatted).
+* `(string) bank_account = NULL`: The account number of the provider.
+* `(string) bank_name = NULL`: The name of the bank to whom the account belongs.
  
 ##### coupon:
 TBA
