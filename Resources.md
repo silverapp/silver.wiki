@@ -102,6 +102,8 @@ It's a feature that can be or cannot be added to a plan (on/off feature).
 * `(boolean) prorated = False`: This entry is a result of a proration, like for example the first half-month.
 
 ##### offer:
+It aggregates a list which will be associated with a user. Thus, each user can have a customized offer.
+* `(plan list) plans`: The list of plans included in the offer.
 
 ##### provider:
  
