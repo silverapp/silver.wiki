@@ -1,6 +1,6 @@
 #### 06 Nov. 2014
 
-* What happens to the `Subscriptions` that are tied to a plan that gets disabled? Should they automatically get canceled?
+* What happens to the `Subscriptions` that are tied to a `Plan` that gets disabled? Should they automatically get canceled?
 
 #### 30 Oct. 2014
 
