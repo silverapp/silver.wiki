@@ -2,6 +2,7 @@
 * a `Provider` provides a `Plan`. So the `Plan` entity should link to the `Provider` entity
 * `Plan` and `Metered Feature` are immutable
 * `Offer` entity should be discussed a little bit more if it stays in this app or it should be done in the business logic
+* `Product Code` should be a self contained entity and others should link to it.
  
 #### 06 Nov. 2014
 
