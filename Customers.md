@@ -17,18 +17,16 @@ GET /customers
 PUT /customers
 {
     'customer_reference': '5',
-    'billing_details': {
-        'name': 'John Doe',
-        'company': 'ACME Inc.',
-        'email': 'johndoe@acme.inc',
-        'address_1': 'Funny Road no.4',
-        'address_2': null,
-        'country': 'US',
-        'city': 'Wilmington',
-        'state': 'Delaware',
-        'zip_code': 9000,
-        'extra': 'Tax exempt due to XXX'
-    },
+    'name': 'John Doe',
+    'company': 'ACME Inc.',
+    'email': 'johndoe@acme.inc',
+    'address_1': 'Funny Road no.4',
+    'address_2': null,
+    'country': 'US',
+    'city': 'Wilmington',
+    'state': 'Delaware',
+    'zip_code': 9000,
+    'extra': 'Tax exempt due to XXX',
     'sales_tax_percent': 24,
     'sales_tax_name': 'VAT'
 }
