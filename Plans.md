@@ -52,7 +52,7 @@ DELETE /plans/:id
 
 ##### Add metered feature
 ```
-PUT /plans/:id/metered_features
+PUT /plans/:id/metered-features
 {
     'name': 'Domains',
     'price_per_unit': 35,
