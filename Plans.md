@@ -30,7 +30,11 @@ PUT /plans
         }
     ],
     'due_days': 10,
-    'generate_after': 86400
+    'generate_after': 86400,
+    'product_code': 'hyd_3g432556g',
+    'enabled': true,
+    'private': false,
+    'provider': '/providers/1/'
 }
 ```
 
