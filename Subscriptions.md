@@ -15,8 +15,7 @@ POST /subscriptions
     'plan': 'http://api.example.com/plans/1',
     'customer': 'http://api.example.com/customer/32',
     'trial_end_date': null,
-    'start_date': '2014-10-18',
-    'state': 'inactive'
+    'start_date': '2014-10-18'
 }
 ```
 ##### Retrieving a subscription
