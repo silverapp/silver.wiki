@@ -14,7 +14,7 @@ GET /plans
 
 ##### Create a plan
 ```
-PUT /plans
+POST /plans
 {
     'name': 'Hydrogen',
     'interval': 'month',
