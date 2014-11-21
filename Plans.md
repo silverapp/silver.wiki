@@ -24,9 +24,8 @@ PUT /plans
     'trial_period_days': 15,
     'metered_features': [
         {
-            'name': '100k PageViews',
-            'price_per_unit': 10,
-            'included_units': 5
+            '/metered-features/1/',
+            '/metered-features/3/'
         }
     ],
     'due_days': 10,
