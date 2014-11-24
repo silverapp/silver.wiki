@@ -108,16 +108,16 @@ It aggregates a list of plans which will be associated with a user. If a user do
 
 ##### provider:
 * `(string) name`: The name of the provider.
+* `(string) company`: The company issuing the invoice.
 * `(string) email = NULL`: The e-mail address of the provider.
-* `(string) address_1 = NULL`:
+* `(string) address_1`:
 * `(string) address_2 = NULL`:
 * `(string) country = NULL`:
-* `(string) city = NULL`:
-* `(string) zip_code = NULL`:
+* `(string) city`:
+* `(string) state = NULL`:
+* `(string) zip_code`:
 * `(string) extra = NULL`: Extra information to display on the invoice (markdown formatted).
-* `(string) bank_account = NULL`: The account number of the provider.
-* `(string) bank_name = NULL`: The name of the bank to whom the account belongs.
- 
+
 ##### coupon:
 TBA
 ##### discount:
