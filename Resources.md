@@ -79,8 +79,8 @@ It's a feature that can be or cannot be added to a plan (on/off feature).
 * `(date) paid_date = NULL`: The invoice paid date.
 * `(date) cancel_date = NULL`: The invoice canceled date.
 * `(customer) customer`: The invoice customer.
+* `(provider) provider`: The invoice provider.
 * `(invoice_entry list) entries`: Invoice entry.
-* `(hash) billing_details = NULL`: The billing details the invoice was issued with. It is used for freezing the billing details once the invoice has been issued.
 * `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the invoice.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
 * `(string) currency`: Currency in which the invoice is issued.
