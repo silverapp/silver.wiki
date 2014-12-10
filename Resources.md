@@ -84,6 +84,9 @@ It's a feature that can be or cannot be added to a plan (on/off feature).
 * `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the invoice.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
 * `(string) currency`: Currency in which the invoice is issued.
+* `(string) invoice_type = invoice`: The invoice type. Can be one of the following:
+    * `invoice`
+    * `proforma`
 * `(string) state = 'draft'`: The state an invoice is in. Can be one of the following:
     * `draft`: This is the invoice initial state. In this state, the invoice can be modified.
     * `issued`: The invoice is issued. In this state, the invoice cannot be modified anymore and it's waiting to be either paid or canceled. When switching to this state, the customer's `billing_details` are copied into `billing_details` and `issued_date` is set.
