@@ -114,6 +114,9 @@ It aggregates a list of plans which will be associated with a user. If a user do
 * `(string) name`: The name of the provider.
 * `(string) company`: The company issuing the invoice.
 * `(string) series = NULL`: The series that will be used on the provider's invoices.
+* `(string) flow = proforma`: The flow that will be used for generating invoices. Can be one of the following:
+    * `proforma`: First generate a proforma and then generate the corresponding invoice. When chaning the state of the proforma to `paid` automatically generate an invoice.
+    * `invoice`: Generate invoices directly and ignore the existence of proformas.
 * `(string) email = NULL`: The e-mail address of the provider.
 * `(string) address_1`:
 * `(string) address_2 = NULL`:
