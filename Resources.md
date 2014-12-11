@@ -113,6 +113,7 @@ It aggregates a list of plans which will be associated with a user. If a user do
 ##### provider:
 * `(string) name`: The name of the provider.
 * `(string) company`: The company issuing the invoice.
+* `(string) series = NULL`: The series that will be used on the provider's invoices.
 * `(string) email = NULL`: The e-mail address of the provider.
 * `(string) address_1`:
 * `(string) address_2 = NULL`:
