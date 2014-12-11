@@ -154,7 +154,7 @@ Cancelling an invoice follows this steps:
 * If `cancel_date` is specified, set the invoice `cancel_date` to this value, else set the invoice `cancel_date` to the current date
 * Sets the invoice status to `paid`
 ```
-PATCH /invoices/:id/paid
+PATCH /invoices/:id/cancel
 {
     'cancel_date': '2014-10-04'
 }
