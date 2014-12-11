@@ -4,13 +4,13 @@ Resources:
 2. [Metered feature](#metered-feature)
 3. [Add-on feature](#add-on-feature)
 4. [Customer](#customer)
-5. [Subscription](#subscription)
-6. [Invoice](#invoice)
-7. [Invoice entry](#invoice-entry)
-8. [Coupon](#coupon)
-9. [Discount](#discount)
-10. [Offer](#offer)
-11. [Provider](#provider)
+5. [Provider](#provider)
+6. [Subscription](#subscription)
+7. [Invoice](#invoice)
+8. [Invoice entry](#invoice-entry)
+9. [Coupon](#coupon)
+10. [Discount](#discount)
+11. [Offer](#offer)
 
 ---
 
@@ -58,6 +58,21 @@ It's a feature that can be or cannot be added to a plan (on/off feature).
 * `(offer) offer = NULL`: A custom-made [offer](#offer).  
 * `credit`:
 
+##### provider:
+* `(string) name`: The name of the provider.
+* `(string) company`: The company issuing the invoice.
+* `(string) series = NULL`: The series that will be used on the provider's invoices.
+* `(string) flow = 'proforma'`: The flow that will be used for generating invoices. Can be one of the following:
+    * `'proforma'`: First generate a proforma and then generate the corresponding invoice. When chaning the state of the proforma to `paid` automatically generate an invoice.
+    * `'invoice'`: Generate invoices directly and ignore the existence of proformas.
+* `(string) email = NULL`: The e-mail address of the provider.
+* `(string) address_1`:
+* `(string) address_2 = NULL`:
+* `(string) country = NULL`:
+* `(string) city`:
+* `(string) state = NULL`:
+* `(string) zip_code`:
+* `(string) extra = NULL`: Extra information to display on the invoice (markdown formatted).
 
 ##### subscription:
 * `(plan) plan`: The plan the customer is subscribed to.
@@ -107,28 +122,16 @@ It's a feature that can be or cannot be added to a plan (on/off feature).
 * `(boolean) prorated = False`: This entry is a result of a proration, like for example the first half-month.
 
 ##### offer:
+`Note:` it is not included in the project. At least not for now.
+
 It aggregates a list of plans which will be associated with a user. If a user does not have an associated offer, (s)he will be able to choose any of the plans that are `enabled=True` and `private=False`.
 * `(plan list) plans`: The list of plans included in the offer.
 
-##### provider:
-* `(string) name`: The name of the provider.
-* `(string) company`: The company issuing the invoice.
-* `(string) series = NULL`: The series that will be used on the provider's invoices.
-* `(string) flow = proforma`: The flow that will be used for generating invoices. Can be one of the following:
-    * `proforma`: First generate a proforma and then generate the corresponding invoice. When chaning the state of the proforma to `paid` automatically generate an invoice.
-    * `invoice`: Generate invoices directly and ignore the existence of proformas.
-* `(string) email = NULL`: The e-mail address of the provider.
-* `(string) address_1`:
-* `(string) address_2 = NULL`:
-* `(string) country = NULL`:
-* `(string) city`:
-* `(string) state = NULL`:
-* `(string) zip_code`:
-* `(string) extra = NULL`: Extra information to display on the invoice (markdown formatted).
-
 ##### coupon:
 TBA
+
 ##### discount:
 TBA
+
 ##### credits:
 TBA
