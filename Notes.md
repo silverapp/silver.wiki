@@ -1,3 +1,11 @@
+#### 12 Dec. 2014
+* Implement events for:
+    * invoice/proforma state transitions
+    * CRUD ops
+    * subscription state transitions
+* For auth use Basic Auth
+* Check http://chibisov.github.io/drf-extensions/docs/#caching for the caching part
+
 #### 12 Nov. 2014
 * a `Provider` provides a `Plan`. So the `Plan` entity should link to the `Provider` entity
 * `Plan` and `Metered Feature` are immutable
