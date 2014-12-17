@@ -70,7 +70,8 @@ For example if we have a monthly plan, recurring every month and the subscriptio
 
 The request `count` is the value to update bucket with and can be positive or negative. The `update_type` can be `absolute` which overwrites the value in that bucket or `relative` which updates bucket with that specific `count`. The bucket is determined by the `date` parameter.
 
-The buckets can be updated until bucket end date plus the plan's `generate_after` seconds. After that, the buckets are frozen and cannot be updated anymore. Any update should return `400 Bad Request` with a validation error.
+Old buckets can be updated if the bucket's `end_date` plus the plan's `generate_after` seconds is not older than the current time. 
+After that the old buckets are frozen and cannot be updated anymore. Any attempt should return `400 Bad Request` with a validation error.
 
 ```
 PATCH /subscriptions/:id/:metered_feature_id
