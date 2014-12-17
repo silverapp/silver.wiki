@@ -76,7 +76,7 @@ The `count` parameter is the value to update the bucket with and it can be eithe
 The `update_type` parameter can be absolute (meaning the new bucket value will be equal to the count value) or relative (meaning the count value will be added to the bucket value).
         
 The bucket is determined using the `date` parameter.
-The buckets can be updated until the time given by the bucket `end_date` + the plan's `generate_after` seconds is older than the current time.
+The buckets can be updated until the time given by the bucket `end_date` + the plan's `generate_after` seconds is older than the time when the request is made.
 After that, the buckets are frozen and cannot be updated anymore.
 
 Requests that are invalid or late will return a HTTP 4XX status code response.
