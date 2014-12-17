@@ -25,12 +25,12 @@ GET /subscriptions/:id
 Will return a subscription object and a list of plans `metered_features`.
 
 ##### Activating a subscription
-When activating a subscription the following happen:
-* the subscription `start_date` is set to now if it isn't already set or given in the request
-* the subscription `trial_end_date` is computed from `start_date`  plus plan's `trail_period_days` if it's not already set. If it's provided in the request it is updated instead of being computed.
+When activating a subscription the following happens:
+* the subscription `start_date` is set to the current date if it isn't already set or given in the request
+* the subscription `trial_end_date` is computed from `start_date` plus the plan's `trail_period_days`, if it hasn't been already set. If it's provided in the request it is updated instead of being computed.
 * the subscription `state` is transitioned to `active`
 
-Some validation must be done in order that the final `start_date` to be earlier or the same day with `trial_end_date`. Also this transition is only available from `inactive`.
+Some validation must be done in order that the final `start_date` to be earlier or the same day with `trial_end_date`. Also this transition is only available from the `inactive` state.
 
 ```
 POST /subscriptions/:id/activate
