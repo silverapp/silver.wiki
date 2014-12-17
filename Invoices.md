@@ -2,13 +2,12 @@ For resource definition check out [Resources](Resources#invoice) page.
 
 1. [Create an invoice](#create-an-invoice)
 2. [Update an invoice](#update-an-invoice)
-3. [Delete an invoice](#delete-an-invoice)
-4. [Add an entry to an invoice](#add-an-entry-to-an-invoice)
-5. [Delete an entry from an invoice](#delete-an-entry-from-an-invoice)
-6. [Update an entry on an invoice](#update-an-entry-on-an-invoice)
-7. [Issue an invoice](#issue-an-invoice)
-8. [Pay an invoice](#pay-an-invoice)
-9. [Cancel an invoice](#cancel-an-invoice)
+3. [Add an entry to an invoice](#add-an-entry-to-an-invoice)
+4. [Delete an entry from an invoice](#delete-an-entry-from-an-invoice)
+5. [Update an entry on an invoice](#update-an-entry-on-an-invoice)
+6. [Issue an invoice](#issue-an-invoice)
+7. [Pay an invoice](#pay-an-invoice)
+8. [Cancel an invoice](#cancel-an-invoice)
 
 ##### Create an invoice
 ```
