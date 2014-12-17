@@ -14,7 +14,7 @@ GET /customers
 
 ##### Create new customer
 ```
-PUT /customers
+POST /customers
 {
     'customer_reference': '5',
     'name': 'John Doe',
@@ -33,10 +33,10 @@ PUT /customers
 ```
 
 ##### Update a customer
-All customer fields are editable. User `PATCH` for partial update and `POST` for full update.
+All customer fields are editable. User `PATCH` for partial update and `PUT` for full update.
 ```
 PATCH /customers/:id
-POST /customers/:id
+PUT /customers/:id
 ```
 
 ##### Delete a customer
