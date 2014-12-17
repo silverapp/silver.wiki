@@ -7,7 +7,7 @@ For resource definition check out [Resources](Resources#plan) page.
 5. [Add metered feature](#add-metered-feature)
 
 ##### List all plans
-By default this should list all `public` and `enabled` plans. Including the argument `private=true` this list includes private plans and by including `disabled=true` adds disabled plans as well.
+By default this will list every existing Plan. Filters, such as `enabled` and `private`, can be used for better results.
 ```
 GET /plans
 ```
