@@ -41,10 +41,10 @@ POST /subscriptions/:id/activate
 ```
 
 ##### Cancelling a subscription
-Then `when` parameter take two values `now` and `end_of_billing_cycle`.
+When sending the POST request, a `when` parameter needs to be provided. It can take two values: `now` and `end_of_billing_cycle`.
 
-When cancelling an subscription `now`, a final invoice is issued and the subscription is transitioned to `ended` state.
-When cancelling an subscription at the `end_of_billing_cycle` the subscription is only transitioned `canceled` state. It will wait for the end of billing cycle when an final invoice is issued and the state will be transitioned to `ended`.
+When cancelling a subscription `now`, a final invoice is issued and the subscription is transitioned to `ended` state.
+When cancelling a subscription at the `end_of_billing_cycle` the subscription is only transitioned to the `canceled` state. At the end of the billing cycle a final invoice will be issued and the subscription will be transitioned to the `ended` state.
 
 ```
 POST /subscriptions/:id/cancel
