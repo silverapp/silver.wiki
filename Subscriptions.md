@@ -60,7 +60,8 @@ POST /subscriptions/:id/reactivate
 ```
 
 ##### Update subscription metered feature
-Each subscriptions have metered features buckets corresponding to plan's metered features. Each bucket correspond to a time frame from the plan recurrence cycles.
+Each Subscription has Metered Features Units Logs that correspond to the Plan's Metered Features.
+A Units Log consists of multiple buckets representing billing cycles.
 
 For example if we have a monthly plan, recurring every month and if the subscription `start_date` is '2014-10-8', the `trial_end_date` is '2014-10-23' and the `end_date` is '2014-12-17', then the buckets will look like this:
 * 2014-10-8 -> 2014-10-23, marked as `trial`
