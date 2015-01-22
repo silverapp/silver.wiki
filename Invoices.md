@@ -128,8 +128,9 @@ Issuing an invoice follows this steps:
 * It set's the invoice status to `issued`
 
 ```
-PATCH /invoices/:id/issue
+PATCH /invoices/:id/state
 {
+    'state': 'issued',
     'issue_date': '2014-10-01',
     'due_date': '2014-10-06'
 }
@@ -141,8 +142,9 @@ Paying an invoice follows this steps:
 * If `paid_date` is specified, set the invoice `paid_date` to this value, else set the invoice `paid_date` to the current date
 * Sets the invoice status to `paid`
 ```
-PATCH /invoices/:id/paid
+PATCH /invoices/:id/state
 {
+    'state': 'paid',
     'paid_date': '2014-10-04'
 }
 ```
@@ -153,8 +155,9 @@ Cancelling an invoice follows this steps:
 * If `cancel_date` is specified, set the invoice `cancel_date` to this value, else set the invoice `cancel_date` to the current date
 * Sets the invoice status to `paid`
 ```
-PATCH /invoices/:id/cancel
+PATCH /invoices/:id/state
 {
+    'state': 'canceled',
     'cancel_date': '2014-10-04'
 }
 ```
