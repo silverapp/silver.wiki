@@ -38,7 +38,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 
 ##### customer:
 * `(string) customer_reference`: It's a reference to be passed between silver and clients. It usually points to an account ID.
-* `(positive int) due_days`: Due days for generated invoice.
+* `(positive int) due_days`: Due days for generated invoices.
 * `(hash) billing_details`: An hash consisting of billing information. None are mandatory and all will show up on the invoice.
   * `(string) name`: The name to be used for billing purposes.
   * `(string) company`: Company to issue invoices to.
@@ -51,8 +51,6 @@ It's a feature of which a number of units can be added during billing cycle. At 
   * `(string) extra`: Extra information to display on the invoice (markdown formatted).
 * `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the invoice.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
-* `(offer) offer = NULL`: A custom-made [offer](#offer).  
-* `credit`:
 
 ##### provider:
 * `(string) name`: The name of the provider.
