@@ -86,6 +86,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
     * `on_trial`: The subscription is on trial period.
     * `canceled`: The subscription is scheduled to be canceled at the end of the current period.
     * `ended`: The subscription is ended due to upgrade, cancellation or being unpaid.
+* `(date) last_billing_date`: The last date when a proforma/invoice was issued for this subscription.
 
 ##### invoice:
 * `(integer) number`: The number of the invoice. It will be generated automatically.
