@@ -23,7 +23,6 @@ Resources:
 * `(positive int) trial_period_days = NULL`: Number of trial period days granted when subscribing a customer to this plan. `NULL` if the plan has no trial period.
 * `(metered_feature list) metered_features = NULL`: A list of plan's [metered features](#metered-feature).
 * `(add-on-feature list) add_on_features = NULL`: A list containing the plan's [add-on features](#add-on-feature).
-* `(positive int) due_days`: Due days for generated invoice.
 * `(positive int) generate_after = 0`: Number of seconds to wait after current billing cycle ends before generating the invoice. This can be used to allow systems to finish updating feature counters.
 * `(boolean) enabled = True`: Whether to accept subscriptions
 * `(boolean) private = False`: This is a private plan (eg. one made specifically for one customer).
@@ -43,6 +42,7 @@ It's a feature that can be or cannot be added to a plan (on/off feature).
 
 ##### customer:
 * `(string) customer_reference`: It's a reference to be passed between silver and clients. It usually points to an account ID.
+* `(positive int) due_days`: Due days for generated invoice.
 * `(hash) billing_details`: An hash consisting of billing information. None are mandatory and all will show up on the invoice.
   * `(string) name`: The name to be used for billing purposes.
   * `(string) company`: Company to issue invoices to.
