@@ -76,6 +76,7 @@ It's a feature that can be or cannot be added to a plan (on/off feature).
 
 ##### subscription:
 * `(plan) plan`: The plan the customer is subscribed to.
+* `(sting) description = NULL`: The subpscription's description.
 * `(customer) customer`: Customer who is subscribed to the plan.
 * `(date) trial_end_date = NULL`: The date at which the trial ends. If set, overrides the computed trial end date from the plan.
 * `(date) start_date`: The starting date for the subscription
