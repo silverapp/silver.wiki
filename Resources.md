@@ -51,14 +51,18 @@ It's a feature of which a number of units can be added during billing cycle. At 
   * `(string) extra`: Extra information to display on the invoice (markdown formatted).
 * `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the invoice.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
+* `(boolean) consolidated_billing = False`: It indicates if the customer uses consolidated billing.
 
 ##### provider:
 * `(string) name`: The name of the provider.
 * `(string) company`: The company issuing the invoice.
-* `(string) invoice_series = NULL`: The series that will be used on the provider's invoices.
 * `(string) flow = 'proforma'`: The flow that will be used for generating invoices. Can be one of the following:
     * `'proforma'`: First generate a proforma and then generate the corresponding invoice. When chaning the state of the proforma to `paid` automatically generate an invoice.
     * `'invoice'`: Generate invoices directly and ignore the existence of proformas.
+* `(string) invoice_series = NULL`: The series that will be used on the provider's invoices.
+* `(positive int) invoice_starting_number`: The start value for the auto-generated invoice number.
+* `(string) proforma_series = NULL`: The series that will be used on the provider's proformas.
+* `(positive int) proforma_starting_number`: The start value for the auto-generated invoice number.
 * `(string) email = NULL`: The e-mail address of the provider.
 * `(string) address_1`:
 * `(string) address_2 = NULL`:
