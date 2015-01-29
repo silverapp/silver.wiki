@@ -2,15 +2,15 @@ Resources:
 
 1. [Plan](#plan)
 2. [Metered feature](#metered-feature)
-3. [Add-on feature](#add-on-feature)
-4. [Customer](#customer)
-5. [Provider](#provider)
-6. [Subscription](#subscription)
-7. [Invoice](#invoice)
-8. [Invoice entry](#invoice-entry)
-9. [Coupon](#coupon)
-10. [Discount](#discount)
-11. [Offer](#offer)
+3. [Customer](#customer)
+4. [Provider](#provider)
+5. [Subscription](#subscription)
+6. [Invoice](#invoice)
+7. [Invoice entry](#invoice-entry)
+8. [Coupon](#coupon)
+9. [Discount](#discount)
+10. [Offer](#offer)
+11. [Add-on feature](#add-on-feature)
 
 ---
 
@@ -34,10 +34,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(decimal) included_units = 0.0000`: The number of included units per plan interval.
 * `(string) product_code`: The product code for this features.
 
-##### add-on feature:
-It's a feature that can be or cannot be added to a plan (on/off feature).
-* `(string) name`: The feature's name. 
-* `(string) description`: The feature's description.  
+
 
 ##### customer:
 * `(string) customer_reference`: It's a reference to be passed between silver and clients. It usually points to an account ID.
@@ -130,4 +127,7 @@ TBA
 TBA
 
 ##### credits:
+TBA
+
+##### add-on feature:
 TBA
