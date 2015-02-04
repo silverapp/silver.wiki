@@ -63,11 +63,11 @@ POST /subscriptions/:id/reactivate
 Each Subscription has Metered Features Units Logs that correspond to the Plan's Metered Features.
 A Units Log consists of multiple buckets representing billing cycles.
 
-For example if we have a monthly plan, recurring every month and if the subscription `start_date` is '2014-10-8', the `trial_end_date` is '2014-10-23' and the `end_date` is '2014-12-17', then the buckets will look like this:
+For example if we have a monthly plan, recurring every month and if the subscription `start_date` is '2014-10-8', the `trial_end_date` is '2014-10-23' and the `end_date` is '2014-12-28', then the buckets will look like this:
 * 2014-10-8 -> 2014-10-23, marked as `trial`
-* 2014-10-24 -> 2014-10-31
-* 2014-11-1 -> 2014-11-30
-* 2014-12-1 -> 2014-12-17
+* 2014-10-23 -> 2014-11-23
+* 2014-11-23 -> 2014-12-23
+* 2014-12-23 -> 2014-12-28
 
 In order to perform an update the subscription must be active.
 There are 3 parameters required in the request body: `count`, `update_type` and `date`.
