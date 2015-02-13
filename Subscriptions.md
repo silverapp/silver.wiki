@@ -47,7 +47,7 @@ When canceling a subscription `now`, a final invoice is issued and the subscript
 When canceling a subscription at the `end_of_billing_cycle` the subscription is only transitioned to the `canceled` state. At the end of the billing cycle a final invoice will be issued and the subscription will be transitioned to the `ended` state.
 
 ```
-POST /customers/<customer-id>/subscriptions/<subscription-id>
+POST /customers/<customer-id>/subscriptions/<subscription-id>/cancel/
 {
     'when': 'now'
 }
@@ -56,7 +56,7 @@ POST /customers/<customer-id>/subscriptions/<subscription-id>
 ##### Reactivate a subscription
 Subscriptions which are canceled, can be reactivated before the end of billing cycle. The request just transitions a subscription from `canceled` to `active`.
 ```
-POST /customers/<customer-id>/subscriptions/<subscription-id>
+POST /customers/<customer-id>/subscriptions/<subscription-id>/reactivate/
 ```
 
 ##### Update subscription metered feature
