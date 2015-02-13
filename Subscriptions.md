@@ -10,7 +10,7 @@ For resource definition check out [Resources](Resources#subscription) page.
 
 ##### Creating a subscription
 ```
-POST /subscriptions
+POST /customer/<customer-id>/subscriptions
 {
     'plan': 'http://api.example.com/plans/1',
     'customer': 'http://api.example.com/customer/32',
@@ -20,7 +20,7 @@ POST /subscriptions
 ```
 ##### Retrieving a subscription
 ```
-GET /subscriptions/:id
+GET /customers/<customer-id>/subscriptions/<subscription-id>
 ```
 Will return a subscription object and a list of plans `metered_features`.
 
@@ -33,7 +33,7 @@ When activating a subscription the following happens:
 Some validation checks must be done so that the `start_date` is older or equal to the `trial_end_date`. This transition is only available from the `inactive` state.
 
 ```
-POST /subscriptions/:id/activate
+POST /customers/<customer-id>/subscriptions/<subscription-id>/activate/
 {
     'start_date': '2014-10-18',
     'trial_end_date': '2014-11-3'
@@ -47,7 +47,7 @@ When canceling a subscription `now`, a final invoice is issued and the subscript
 When canceling a subscription at the `end_of_billing_cycle` the subscription is only transitioned to the `canceled` state. At the end of the billing cycle a final invoice will be issued and the subscription will be transitioned to the `ended` state.
 
 ```
-POST /subscriptions/:id/cancel
+POST /customers/<customer-id>/subscriptions/<subscription-id>
 {
     'when': 'now'
 }
@@ -56,7 +56,7 @@ POST /subscriptions/:id/cancel
 ##### Reactivate a subscription
 Subscriptions which are canceled, can be reactivated before the end of billing cycle. The request just transitions a subscription from `canceled` to `active`.
 ```
-POST /subscriptions/:id/reactivate
+POST /customers/<customer-id>/subscriptions/<subscription-id>
 ```
 
 ##### Update subscription metered feature
@@ -82,7 +82,7 @@ After that, the buckets are frozen and cannot be updated anymore.
 
 Requests that are invalid or late will return a HTTP 4XX status code response.
 ```
-PATCH /subscriptions/:id/:metered_feature_id
+PATCH /customers/<customer-id>/subscriptions/<subscription-id>/metered-features/<metered-feature-product-code>
 {
     date: '2014-10-30',
     count: 12345.000
