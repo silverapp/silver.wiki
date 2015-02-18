@@ -84,8 +84,8 @@ Requests that are invalid or late will return a HTTP 4XX status code response.
 ```
 PATCH /customers/<customer-id>/subscriptions/<subscription-id>/metered-features/<metered-feature-product-code>
 {
-    date: '2014-10-30',
-    count: 12345.000
-    update_type: 'absolute'
+        "count": 12345.0000, 
+        "date": "2015-02-20", 
+        "update_type": "absolute"
 }
 ```
