@@ -49,6 +49,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
   * `(string) city`:
   * `(string) zip_code`:
   * `(string) extra`: Extra information to display on the invoice (markdown formatted).
+* `(string) sales_tax_number = NULL`: Sales tax number (eg. U1234567 or other valid VAT number formats)
 * `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the invoice.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
 * `(boolean) consolidated_billing = False`: It indicates if the customer uses consolidated billing.
