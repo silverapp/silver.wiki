@@ -24,8 +24,17 @@ POST /plans
     'trial_period_days': 15,
     'metered_features': [
         {
-            '/metered-features/1/',
-            '/metered-features/3/'
+            'name': 'Page Views',
+            'unit': '100k',
+            'price_per_unit': 0.01,
+            'included_units': 2.5,
+            'product_code': 'existing_pc_2'
+        },
+        {
+            'name': 'VIP Support',
+            'price_per_unit': 49.99,
+            'included_units': 1,
+            'product_code': 'non-existing_pc'
         }
     ],
     'due_days': 10,
