@@ -75,7 +75,8 @@ It's a feature of which a number of units can be added during billing cycle. At 
 
 ##### subscription:
 * `(plan) plan`: The plan the customer is subscribed to.
-* `(sting) description = NULL`: The subpscription's description.
+* `(string) description = NULL`: The subscription's description.
+* `(string) reference = NULL`: The subscription's reference in an external system.
 * `(customer) customer`: Customer who is subscribed to the plan.
 * `(date) trial_end_date = NULL`: The date at which the trial ends. If set, overrides the computed trial end date from the plan.
 * `(date) start_date`: The starting date for the subscription
@@ -83,8 +84,6 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(string) state = 'active'`: The state the subscription is in. Can be one of the following:
     * `inactive`: Subscriptions in this state need to be activated for example by a human review. In this state they will not generate any invoices nor accept any updates to metered features. If not set, the `trial_end` date is set by switching the subscription to `active` state. Also, the `start_date` must be specified when switching from `inactive` to `active`.
     * `active`: Subscriptions in this state generate invoices as normal.
-    * `past_due`: This subscription is linked to unpaid invoices which are past due.
-    * `on_trial`: The subscription is on trial period.
     * `canceled`: The subscription is scheduled to be canceled at the end of the current period.
     * `ended`: The subscription is ended due to upgrade, cancellation or being unpaid.
 * `(date) last_billing_date`: The last date when a proforma/invoice was issued for this subscription.
