@@ -7,9 +7,13 @@ For resource definition check out [Resources](Resources#plan) page.
 5. [Add metered feature](#add-metered-feature)
 
 ##### List all plans
-By default this will list every existing Plan. Filters, such as `enabled` and `private`, can be used for better results.
+By default this will list every existing Plan.
 ```
 GET /plans
+```
+Filters, such as `enabled` and `private`, can be used for better results. Available filters: 'name', 'currency', 'enabled', 'private', 'interval', 'product_code'
+```
+GET /plans?enabled=True&private=False
 ```
 
 ##### Create a plan
