@@ -6,13 +6,15 @@ For resource definition check out [Resources](Resources#customer) page.
 4. [Delete a customer](#customer-delete)
 
 ##### List all customers
-By default this lists all the customers. 
+By default this lists all the customers.
+```
+GET /customers
+```
 Specifying the filtering parameter `overdue=true` will narrow the results to all the customers which have overdue invoices. 
 The `overdue_by=X` parameter can be used to list all the customers which have overdue invoices for more than X days. 
 Further filtering can be done by using the following parameters: `email`, `name`, `company`, `active`, `country`, `sales_tax_name`.
-
 ```
-GET /customers
+GET /customers?active=True&overdue_by=5
 ```
 
 ##### Create new customer
