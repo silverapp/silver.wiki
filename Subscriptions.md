@@ -1,13 +1,23 @@
 For resource definition check out [Resources](Resources#subscription) page.
 
-1. [Creating a subscription](#creating-a-subscription)
-2. [Retrieving a subscription](#retrieving-a-subscription)
-3. [Activating a subscription](#activating-a-subscription)
-4. [Canceling a subscription](#canceling-a-subscription)
-5. [Reactivate a subscription](#reactivate-a-subscription)
-6. [Update subscription metered feature](#update-subscription-metered-feature)
-7. [Extend trial period](#extend-trial-period)
+1. [List a customer's subscriptions](#listing-a-customers-subscriptions)
+2. [Creating a subscription](#creating-a-subscription)
+3. [Retrieving a subscription](#retrieving-a-subscription)
+4. [Activating a subscription](#activating-a-subscription)
+5. [Canceling a subscription](#canceling-a-subscription)
+6. [Reactivate a subscription](#reactivate-a-subscription)
+7. [Update subscription metered feature](#update-subscription-metered-feature)
+8. [Extend trial period](#extend-trial-period)
 
+##### Listing a customer's subscriptions
+By default this will list every Subscription related to a specific customer.
+```
+GET /customer/<customer-id>/subscriptions
+```
+Filters, such as enabled and private, can be used for better results. The available filters are 'plan', 'reference' and 'state'.
+```
+GET /customer/<customer-id>/subscriptions?plan=Hydrogen&state=active
+```
 ##### Creating a subscription
 ```
 POST /customer/<customer-id>/subscriptions
