@@ -125,7 +125,7 @@ Issuing an invoice follows this steps:
 * When `issue_date` is specified, the invoice's `issue_date` is set to this value. If it's not and the invoice has no `issue_date` set, it it set to the current date. 
 * If `due_date` is specified it overwrites the invoice's `due_date`
 * If the invoice has no `billing_details` set, it copies the `billing_details` from the customer. The same goes with `sales_tax_percent` and `sales_tax_name`
-* It set's the invoice status to `issued`
+* Sets the invoice status to `issued`
 
 ```
 PATCH /invoices/:id/state
