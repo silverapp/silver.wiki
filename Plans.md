@@ -11,7 +11,7 @@ By default this will list every existing Plan.
 ```
 GET /plans
 ```
-Filters, such as `enabled` and `private`, can be used for better results. Available filters: 'name', 'currency', 'enabled', 'private', 'interval', 'product_code'
+Filters, such as `enabled` and `private`, can be used for better results. Available filters: `name`, `currency`, `enabled`, `private`, `interval`, `product_code`
 ```
 GET /plans?enabled=True&private=False
 ```
