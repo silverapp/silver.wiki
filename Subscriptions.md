@@ -7,7 +7,7 @@ For resource definition check out [Resources](Resources#subscription) page.
 5. [Canceling a subscription](#canceling-a-subscription)
 6. [Reactivate a subscription](#reactivate-a-subscription)
 7. [Update subscription metered feature](#update-subscription-metered-feature)
-8. [Extend trial period](#extend-trial-period)
+8. [Extend trial period (not implemented)](#extend-trial-period)
 
 ##### Listing a customer's subscriptions
 By default this will list every Subscription related to a specific customer.
