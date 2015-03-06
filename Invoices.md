@@ -121,7 +121,7 @@ DELETE /invoices/:id/entries/:entry_id
 
 ##### Issue an invoice
 The invoice must be in the `draft` state.
-Issuing an invoice follows this steps:
+Issuing an invoice follows these steps:
 * When `issue_date` is specified, the invoice's `issue_date` is set to this value. If it's not and the invoice has no `issue_date` set, it it set to the current date. 
 * If `due_date` is specified it overwrites the invoice's `due_date`
 * If the invoice has no `billing_details` set, it copies the `billing_details` from the customer. The same goes with `sales_tax_percent` and `sales_tax_name`
@@ -138,7 +138,7 @@ PATCH /invoices/:id/state
 
 ##### Pay an invoice
 The invoice must be in the `issued` state.
-Paying an invoice follows this steps:
+Paying an invoice follows these steps:
 * If `paid_date` is specified, set the invoice `paid_date` to this value, else set the invoice `paid_date` to the current date
 * Sets the invoice status to `paid`
 ```
@@ -151,7 +151,7 @@ PATCH /invoices/:id/state
 
 ##### Cancel an invoice
 The invoice must be in the `issued` state.
-Cancelling an invoice follows this steps:
+Canceling an invoice follows these steps:
 * If `cancel_date` is specified, set the invoice `cancel_date` to this value, else set the invoice `cancel_date` to the current date
 * Sets the invoice status to `paid`
 ```
