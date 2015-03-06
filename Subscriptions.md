@@ -14,7 +14,7 @@ By default this will list every Subscription related to a specific customer.
 ```
 GET /customer/<customer-id>/subscriptions
 ```
-Filters, such as enabled and private, can be used for better results. The available filters are `plan`, `reference` and `state`.
+Filters can be used for better results. The available filters are `plan`, `reference` and `state`.
 ```
 GET /customer/<customer-id>/subscriptions?plan=Hydrogen&state=active
 ```
