@@ -56,7 +56,7 @@ PUT /invoices
 ```
 
 ##### Update an invoice
-_NOTE_: Modifying an invoice is only possible when it's in `draft` state. Also, take note that the invoice state is not updatable through this method.
+_NOTE_: Modifying an invoice is only possible when it's in `draft` state. Also, take note that the invoice state cannot be updated through this method.
 ```
 PUT /invoices/:id
 PATCH /invoices/:id
