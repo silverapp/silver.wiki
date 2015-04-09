@@ -2,9 +2,9 @@ For resource definition check out [Resources](Resources#provider)  page.
 
 1. [List all providers](#list-all-providers)
 2. [List a specific provider](#list-a-specific-provider)
-3. [Create new providers](#create-a-new-provider)
-4. [Update a provider]()
-5. [Delete a provider]()
+3. [Create a new provider](#create-a-new-provider)
+4. [Update a provider](#update-a-provider)
+5. [Delete a provider](#delete-a-provider)
 
 ##### List all providers
 By default this will list all the providers.
