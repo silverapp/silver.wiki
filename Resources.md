@@ -88,26 +88,36 @@ It's a feature of which a number of units can be added during billing cycle. At 
     * `ended`: The subscription is ended due to upgrade, cancellation or being unpaid.
 * `(date) last_billing_date`: The last date when a proforma/invoice was issued for this subscription.
 
-##### invoice:
-* `(integer) number`: The number of the invoice. It will be generated automatically.
-* `(date) due_date = NULL`: The due date of the invoice.
-* `(date) issued_date = NULL`: The invoice issue date.
-* `(date) paid_date = NULL`: The invoice paid date.
-* `(date) cancel_date = NULL`: The invoice canceled date.
-* `(customer) customer`: The invoice customer.
-* `(provider) provider`: The invoice provider.
-* `(invoice_entry list) entries`: Invoice entry.
-* `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the invoice.
+##### billing document:
+* `(integer) number`: The number of the billing document. It will be generated automatically.
+* `(date) due_date = NULL`: The due date of the billing document.
+* `(date) issued_date = NULL`: The billing document's issue date.
+* `(date) paid_date = NULL`: The billing document's paid date.
+* `(date) cancel_date = NULL`: The billing document's canceled date.
+* `(customer) customer`: The billing document's customer.
+* `(provider) provider`: The billing document's provider.
+* `(document_entry list) entries`: billing document entry.
+* `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the billing document.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
-* `(string) currency`: Currency in which the invoice is issued.
-* `(boolean) past_due = False`: Indicates if the invoice is past due.
-* `(string) state = 'draft'`: The state an invoice is in. Can be one of the following:
-    * `draft`: This is the invoice initial state. In this state, the invoice can be modified.
-    * `issued`: The invoice is issued. In this state, the invoice cannot be modified anymore and it's waiting to be either paid or canceled. When switching to this state, the customer's `billing_details` are copied into `billing_details` and `issued_date` is set.
-    * `paid`: The invoice has been paid.
-    * `canceled`: The invoice has been canceled.
+* `(string) currency`: Currency in which the billing document is issued.
+* `(boolean) past_due = False`: Indicates if the billing document is past due.
+* `(string) state = 'draft'`: The state the billing document is in. Can be one of the following:
+    * `draft`: This is, by default, the billing document initial state. In this state, the billing document can be modified.
+    * `issued`: The billing document is issued. In this state, the billing document cannot be modified anymore and it's waiting to be either paid or canceled. When switching to this state, the customer's `billing_details` are copied into `billing_details` and `issued_date` is set.
+    * `paid`: The billing document has been paid.
+    * `canceled`: The billing document has been canceled.
 
-##### invoice entry:
+##### invoice:
+An invoice is a type of [billing document](#billing-document) and it inherits all the fields found in a billing document.
+Additional fields, specific to an invoice:
+* `(proforma) proforma = NULL`: The proforma to whom the invoice is associated.
+
+##### proforma:
+A proforma is a type of [billing document](#billing-document) and it inherits all the fields found in a billing document.
+Additional fields, specific to a proforma:
+* `(invoice) invoice = NULL`: The invoice to whom the proforma is associated.
+
+##### document entry:
 * `(string) description`: The invoice entry description.
 * `(string) unit`: The invoice entry unit.
 * `(decimal) quantity = 1.0000`: The invoice entry quantity.
