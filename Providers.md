@@ -1,7 +1,7 @@
 For resource definition check out [Resources](Resources#provider)  page.
 
 1. [List all providers](#list-all-providers)
-2. [List a provider](#list-a-specific-provider)
+2. [List a specific provider](#list-a-specific-provider)
 3. [Create new providers](#create-a-new-provider)
 4. [Update a provider]()
 5. [Delete a provider]()
