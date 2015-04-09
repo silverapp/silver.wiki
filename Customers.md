@@ -1,9 +1,9 @@
 For resource definition check out [Resources](Resources#customer) page.
 
 1. [List all customers](#list-all-customers)
-2. [Create new customer](#create-new-customer)
+2. [Create new customer](#create-a-new-customer)
 3. [Update a customer](#update-a-customer)
-4. [Delete a customer](#customer-delete)
+4. [Delete a customer](#delete-a-customer)
 
 ##### List all customers
 By default this lists all the customers.
@@ -17,7 +17,7 @@ Further filtering can be done by using the following parameters: `email`, `name`
 GET /customers?active=True&overdue_by=5
 ```
 
-##### Create new customer
+##### Create a new customer
 ```
 POST /customers
 {
