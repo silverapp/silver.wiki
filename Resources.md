@@ -100,7 +100,7 @@ This is fully inherited by [invoice](#invoice) and [proforma](#proforma).
 * `(date) cancel_date = NULL`: The billing document's canceled date.
 * `(customer) customer`: The billing document's customer.
 * `(provider) provider`: The billing document's provider.
-* `(document_entry list) entries`: billing [document entry](#document-entry).
+* `(document_entry list) entries`: billing [document entries](#document-entry).
 * `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the billing document.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
 * `(string) currency`: Currency in which the billing document is issued.
