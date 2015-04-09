@@ -5,12 +5,14 @@ Resources:
 3. [Customer](#customer)
 4. [Provider](#provider)
 5. [Subscription](#subscription)
-6. [Invoice](#invoice)
-7. [Invoice entry](#invoice-entry)
-8. [Coupon](#coupon)
-9. [Discount](#discount)
-10. [Offer](#offer)
-11. [Add-on feature](#add-on-feature)
+6. [Billing Document](#billing-document)
+7. [Invoice](#invoice)
+8. [Proforma](#proforma)
+9. [Document entry](#document-entry)
+10. [Coupon](#coupon)
+11. [Discount](#discount)
+12. [Offer](#offer)
+13. [Add-on feature](#add-on-feature)
 
 ---
 
