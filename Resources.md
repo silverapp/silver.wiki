@@ -89,6 +89,8 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(date) last_billing_date`: The last date when a proforma/invoice was issued for this subscription.
 
 ##### billing document:
+This is fully inherited by [invoice](#invoice) and [proforma](#proforma).
+
 * `(integer) number`: The number of the billing document. It will be generated automatically.
 * `(date) due_date = NULL`: The due date of the billing document.
 * `(date) issued_date = NULL`: The billing document's issue date.
@@ -96,7 +98,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(date) cancel_date = NULL`: The billing document's canceled date.
 * `(customer) customer`: The billing document's customer.
 * `(provider) provider`: The billing document's provider.
-* `(document_entry list) entries`: billing document entry.
+* `(document_entry list) entries`: billing [document entry](#document-entry).
 * `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the billing document.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
 * `(string) currency`: Currency in which the billing document is issued.
@@ -118,12 +120,12 @@ Additional fields, specific to a proforma:
 * `(invoice) invoice = NULL`: The invoice to whom the proforma is associated.
 
 ##### document entry:
-* `(string) description`: The invoice entry description.
-* `(string) unit`: The invoice entry unit.
-* `(decimal) quantity = 1.0000`: The invoice entry quantity.
+* `(string) description`: The billing document's entry description.
+* `(string) unit`: The billing document's entry unit.
+* `(decimal) quantity = 1.0000`: The billing document's entry quantity.
 * `(decimal) unit_price`: The price per unit.
 * `(string) product_code = NULL`: An eventual product code.
-* `(date) start_date = NULL`: If the invoice entry applies to an eventual date range, like a metered feature bucket, the start date of that range
+* `(date) start_date = NULL`: If the billing document entry applies to an eventual date range, like a metered feature bucket, the start date of that range
 * `(date) end_date = NULL`: The same as `start_date` but for the ranges end date.
 * `(boolean) prorated = False`: This entry is a result of a proration, like for example the first half-month.
 
