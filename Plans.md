@@ -3,7 +3,7 @@ For resource definition check out [Resources](Resources#plan) page.
 1. [List all plans](#list-all-plans)
 2. [Create a plan](#create-plan)
 3. [Update a plan](#update-plan)
-4. [Disable](#disable-plan)
+4. [Disable](#disable-a-plan)
 5. [Add a metered feature](#add-a-metered-feature)
 
 ##### List all plans
@@ -56,7 +56,7 @@ Only `name`, `generate_after` and `due_days` are editable through API.
 PATCH /plans/:id
 ```
 
-##### Disable plan
+##### Disable a plan
 Plans cannot be actually deleted through API but only through the admin interface. They can be only disabled by API and this is what the `DELETE` verb should do.
 ```
 DELETE /plans/:id
