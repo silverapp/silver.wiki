@@ -38,7 +38,7 @@ POST /customers
 ```
 
 ##### Update a customer
-All customer fields are editable. User `PATCH` for partial update and `PUT` for full update.
+All the customer's fields are editable. Use `PATCH` for partial update and `PUT` for full update.
 ```
 PATCH /customers/:id
 PUT /customers/:id
