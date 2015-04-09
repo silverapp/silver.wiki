@@ -4,7 +4,7 @@ For resource definition check out [Resources](Resources#plan) page.
 2. [Create a plan](#create-plan)
 3. [Update a plan](#update-plan)
 4. [Disable](#disable-plan)
-5. [Add metered feature](#add-metered-feature)
+5. [Add a metered feature](#add-a-metered-feature)
 
 ##### List all plans
 By default this will list every existing Plan.
@@ -62,7 +62,7 @@ Plans cannot be actually deleted through API but only through the admin interfac
 DELETE /plans/:id
 ```
 
-##### Add metered feature
+##### Add a metered feature
 ```
 PUT /plans/:id/metered-features
 {
