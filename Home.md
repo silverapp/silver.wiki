@@ -8,5 +8,5 @@ Silver is a service for automatic billing. It assigns __customers__ to __plans__
 | [Providers](Resources#provider)                                        | [operations](Providers)       |
 | [Subscriptions](Resources#subscription)                                | [operations](Subscriptions)   |
 | [Billing Documents](Resources#billing-document) , [Document Entry](Resources#document-entry) | see Invoices / Proformas |
-| [Invoices](Resources#invoice),                                         | [operations](Invoices)        |
-| [Proformas](Resources#proforma),                                       | [operations](Proformas)       |
+| [Invoices](Resources#invoice)                                         | [operations](Invoices)        |
+| [Proformas](Resources#proforma)                                       | [operations](Proformas)       |
