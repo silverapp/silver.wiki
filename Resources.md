@@ -30,7 +30,7 @@ Resources:
 * `(ProductCode) product_code`: The product code for this plan.
 * `(Provider) provider`: The provider of the plan.
 
-##### metered feature:
+##### Metered feature:
 It's a feature of which a number of units can be added during billing cycle. At the end of the billing cycle, it's calculated by multiplying `price_per_unit` and the number of reported units. An example of metered feature is `bandwidth`. A metered feature has the following structure.
 * `(string) name`: The feature name.
 * `(positive decimal) price_per_unit = 0.0000`: The price per unit.
@@ -38,9 +38,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(positive decimal) included_units_during_trial = NULL`: The number of included units during the trial period. If this field is empty, it is considered that all the consumed metered features are free. 
 * `(ProductCode) product_code`: The product code for this features.
 
-
-
-##### customer:
+##### Customer:
 * `(string) customer_reference`: It's a reference to be passed between silver and clients. It usually points to an account ID.
 * `(positive int) due_days`: Due days for generated invoices.
 * `(hash) billing_details`: An hash consisting of billing information. None are mandatory and all will show up on the invoice.
@@ -58,7 +56,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
 * `(boolean) consolidated_billing = False`: It indicates if the customer uses consolidated billing.
 
-##### provider:
+##### Provider:
 * `(string) name`: The name of the provider.
 * `(string) company`: The company issuing the invoice.
 * `(string) flow = 'proforma'`: The flow that will be used for generating invoices. Can be one of the following:
@@ -78,7 +76,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(string) zip_code`:
 * `(string) extra = NULL`: Extra information to display on the invoice (markdown formatted).
 
-##### subscription:
+##### Subscription:
 * `(plan) plan`: The plan the customer is subscribed to.
 * `(string) description = NULL`: The subscription's description.
 * `(string) reference = NULL`: The subscription's reference in an external system.
@@ -93,7 +91,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
     * `ended`: The subscription is ended due to upgrade, cancellation or being unpaid.
 * `(date) last_billing_date`: The last date when a proforma/invoice was issued for this subscription.
 
-##### billing document:
+##### Billing document:
 This is fully inherited by [invoice](#invoice) and [proforma](#proforma).
 
 * `(integer) number`: The number of the billing document. It will be generated automatically.
@@ -114,17 +112,17 @@ This is fully inherited by [invoice](#invoice) and [proforma](#proforma).
     * `paid`: The billing document has been paid.
     * `canceled`: The billing document has been canceled.
 
-##### invoice:
+##### Invoice:
 An invoice is a type of [billing document](#billing-document) and it inherits all the fields found in a billing document.
 Additional fields, specific to an invoice:
 * `(Proforma) proforma = NULL`: The proforma to whom the invoice is associated.
 
-##### proforma:
+##### Proforma:
 A proforma is a type of [billing document](#billing-document) and it inherits all the fields found in a billing document.
 Additional fields, specific to a proforma:
 * `(Invoice) invoice = NULL`: The invoice to whom the proforma is associated.
 
-##### document entry:
+##### Document entry:
 * `(string) description`: The billing document's entry description.
 * `(string) unit`: The billing document's entry unit.
 * `(positive decimal) quantity = 1.0000`: The billing document's entry quantity.
@@ -136,19 +134,19 @@ Additional fields, specific to a proforma:
 * `(Invoice) invoice = NULL`: The invoice to whom it belongs.
 * `(Proforma) proforma = NULL`: The proforma to whom it belongs. 
 
-##### offer:
+##### Offer:
 `Note:` it is not included in the project. At least not for now.
 
 It aggregates a list of plans which will be associated with a user. If a user does not have an associated offer, (s)he will be able to choose any of the plans that are `enabled=True` and `private=False`.
 * `(plan list) plans`: The list of plans included in the offer.
 
-##### coupon:
+##### Coupon:
 TBA
 
-##### discount:
+##### Discount:
 TBA
 
-##### credits:
+##### Credits:
 TBA
 
 ##### add-on feature:
