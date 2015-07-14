@@ -16,7 +16,7 @@ Resources:
 
 ---
 
-##### plan:
+##### Plan:
 * `(string) name`: Display name of the plan.
 * `(string) interval = 'month'`: One of `day`, `week`, `month` or `year`. The frequency with which a subscription should be billed.
 * `(positive int) interval_count = 1`: The number of intervals (specified in the interval property) between each subscription billing. For example, `interval=month` and `interval_count=3` bills every 3 months.
