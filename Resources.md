@@ -23,7 +23,7 @@ Resources:
 * `(positive decimal) amount = 0.0000`: The amount in the specified currency to be charged on the interval specified.
 * `(string) currency`: Currency in which subscription will be charged.
 * `(positive int) trial_period_days = NULL`: Number of trial period days granted when subscribing a customer to this plan. `NULL` if the plan has no trial period.
-* `(metered_feature list) metered_features = NULL`: A list of plan's [metered features](#metered-feature).
+* `(MeteredFeature list) metered_features = NULL`: A list of plan's [metered features](#metered-feature).
 * `(positive int) generate_after = 0`: Number of seconds to wait after current billing cycle ends before generating the invoice. This can be used to allow systems to finish updating feature counters.
 * `(boolean) enabled = True`: Whether to accept subscriptions
 * `(boolean) private = False`: This is a private plan (eg. one made specifically for one customer).
@@ -68,6 +68,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(positive int) invoice_starting_number`: The start value for the auto-generated invoice number.
 * `(string) proforma_series = NULL`: The series that will be used on the provider's proformas.
 * `(positive int) proforma_starting_number`: The start value for the auto-generated invoice number.
+* `(string) default_document_state`: The default state of the auto-generated documents.
 * `(string) email = NULL`: The e-mail address of the provider.
 * `(string) address_1`:
 * `(string) address_2 = NULL`:
@@ -100,8 +101,8 @@ This is fully inherited by [invoice](#invoice) and [proforma](#proforma).
 * `(date) issued_date = NULL`: The billing document's issue date.
 * `(date) paid_date = NULL`: The billing document's paid date.
 * `(date) cancel_date = NULL`: The billing document's canceled date.
-* `(customer) customer`: The billing document's customer.
-* `(provider) provider`: The billing document's provider.
+* `(Customer) customer`: The billing document's customer.
+* `(Provider) provider`: The billing document's provider.
 * `(DocumentEntry list) entries`: billing [document entries](#document-entry).
 * `(positive decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the billing document.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
