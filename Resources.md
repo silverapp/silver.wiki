@@ -17,24 +17,26 @@ Resources:
 ---
 
 ##### plan:
+* `(string) name`: Display name of the plan.
 * `(string) interval = 'month'`: One of `day`, `week`, `month` or `year`. The frequency with which a subscription should be billed.
 * `(positive int) interval_count = 1`: The number of intervals (specified in the interval property) between each subscription billing. For example, `interval=month` and `interval_count=3` bills every 3 months.
-* `(decimal) amount = 0.0000`: The amount in the specified currency to be charged on the interval specified.
+* `(positive decimal) amount = 0.0000`: The amount in the specified currency to be charged on the interval specified.
 * `(string) currency`: Currency in which subscription will be charged.
-* `(string) name`: Display name of the plan.
 * `(positive int) trial_period_days = NULL`: Number of trial period days granted when subscribing a customer to this plan. `NULL` if the plan has no trial period.
 * `(metered_feature list) metered_features = NULL`: A list of plan's [metered features](#metered-feature).
 * `(positive int) generate_after = 0`: Number of seconds to wait after current billing cycle ends before generating the invoice. This can be used to allow systems to finish updating feature counters.
 * `(boolean) enabled = True`: Whether to accept subscriptions
 * `(boolean) private = False`: This is a private plan (eg. one made specifically for one customer).
-* `(string) product_code`: The product code for this plan.
+* `(ProductCode) product_code`: The product code for this plan.
+* `(Provider) provider`: The provider of the plan.
 
 ##### metered feature:
 It's a feature of which a number of units can be added during billing cycle. At the end of the billing cycle, it's calculated by multiplying `price_per_unit` and the number of reported units. An example of metered feature is `bandwidth`. A metered feature has the following structure.
 * `(string) name`: The feature name.
-* `(decimal) price_per_unit = 0.0000`: The price per unit.
-* `(decimal) included_units = 0.0000`: The number of included units per plan interval.
-* `(string) product_code`: The product code for this features.
+* `(positive decimal) price_per_unit = 0.0000`: The price per unit.
+* `(positive decimal) included_units = 0.0000`: The number of included units per plan interval.
+* `(positive decimal) included_units_during_trial = NULL`: The number of included units during the trial period. If this field is empty, it is considered that all the consumed metered features are free. 
+* `(ProductCode) product_code`: The product code for this features.
 
 
 
@@ -52,7 +54,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
   * `(string) zip_code`:
   * `(string) extra`: Extra information to display on the invoice (markdown formatted).
 * `(string) sales_tax_number = NULL`: Sales tax number (eg. U1234567 or other valid VAT number formats)
-* `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the invoice.
+* `(positive decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the invoice.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
 * `(boolean) consolidated_billing = False`: It indicates if the customer uses consolidated billing.
 
@@ -100,8 +102,8 @@ This is fully inherited by [invoice](#invoice) and [proforma](#proforma).
 * `(date) cancel_date = NULL`: The billing document's canceled date.
 * `(customer) customer`: The billing document's customer.
 * `(provider) provider`: The billing document's provider.
-* `(document_entry list) entries`: billing [document entries](#document-entry).
-* `(decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the billing document.
+* `(DocumentEntry list) entries`: billing [document entries](#document-entry).
+* `(positive decimal) sales_tax_percent = NULL`: Whenever to add sales tax. If null, it won't show up on the billing document.
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
 * `(string) currency`: Currency in which the billing document is issued.
 * `(boolean) past_due = False`: Indicates if the billing document is past due.
@@ -114,22 +116,24 @@ This is fully inherited by [invoice](#invoice) and [proforma](#proforma).
 ##### invoice:
 An invoice is a type of [billing document](#billing-document) and it inherits all the fields found in a billing document.
 Additional fields, specific to an invoice:
-* `(proforma) proforma = NULL`: The proforma to whom the invoice is associated.
+* `(Proforma) proforma = NULL`: The proforma to whom the invoice is associated.
 
 ##### proforma:
 A proforma is a type of [billing document](#billing-document) and it inherits all the fields found in a billing document.
 Additional fields, specific to a proforma:
-* `(invoice) invoice = NULL`: The invoice to whom the proforma is associated.
+* `(Invoice) invoice = NULL`: The invoice to whom the proforma is associated.
 
 ##### document entry:
 * `(string) description`: The billing document's entry description.
 * `(string) unit`: The billing document's entry unit.
-* `(decimal) quantity = 1.0000`: The billing document's entry quantity.
-* `(decimal) unit_price`: The price per unit.
-* `(string) product_code = NULL`: An eventual product code.
+* `(positive decimal) quantity = 1.0000`: The billing document's entry quantity.
+* `(positive decimal) unit_price`: The price per unit.
+* `(ProductCode) product_code = NULL`: An eventual product code.
 * `(date) start_date = NULL`: If the billing document entry applies to an eventual date range, like a metered feature bucket, the start date of that range
 * `(date) end_date = NULL`: The same as `start_date` but for the ranges end date.
 * `(boolean) prorated = False`: This entry is a result of a proration, like for example the first half-month.
+* `(Invoice) invoice = NULL`: The invoice to whom it belongs.
+* `(Proforma) proforma = NULL`: The proforma to whom it belongs. 
 
 ##### offer:
 `Note:` it is not included in the project. At least not for now.
