@@ -87,7 +87,8 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(string) state = 'active'`: The state the subscription is in. Can be one of the following:
     * `inactive`: Subscriptions in this state need to be activated for example by a human review. In this state they will not generate any invoices nor accept any updates to metered features. If not set, the `trial_end` date is set by switching the subscription to `active` state. Also, the `start_date` must be specified when switching from `inactive` to `active`.
     * `active`: Subscriptions in this state generate invoices as normal.
-    * `canceled`: The subscription is scheduled to be canceled at the end of the current period.
+    * `canceled`: The subscription is canceled an has to be billed the next time that the `generate_docs` command runs.
+    * `canceling`: The subscription will be billed and ended only at the beginning of the new billing cycle. Note that usually the `generated_docs` command runs regularly (e.g.: hourly), not just at billing cycles start. 
     * `ended`: The subscription is ended due to upgrade, cancellation or being unpaid.
 * `(date) last_billing_date`: The last date when a proforma/invoice was issued for this subscription.
 
