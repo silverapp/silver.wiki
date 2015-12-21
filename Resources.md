@@ -92,7 +92,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
     * `canceled`: The subscription is canceled an has to be billed the next time that the `generate_docs` command runs.
     * `canceling`: The subscription will be billed and ended only at the beginning of the new billing cycle. Note that usually the `generated_docs` command runs regularly (e.g.: hourly), not just at billing cycles start. 
     * `ended`: The subscription is ended due to upgrade, cancellation or being unpaid.
-* `(date) last_billing_date`: The last date when a proforma/invoice was issued for this subscription.
+* `(BillingLog list) billing_log_entries`: Contains the billing history (dates) of a subscription.
 
 ##### Billing document:
 This is fully inherited by [invoice](#invoice) and [proforma](#proforma).
