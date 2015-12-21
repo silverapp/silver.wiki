@@ -1,7 +1,7 @@
 For resource definition check out [Resources](Resources#plan) page.
 
 1. [GET `/plans/`](#list-all-plans)
-2. [Create a plan](#create-plan)
+2. [POST `/plans/`](#create-plan)
 3. [Update a plan](#update-plan)
 4. [Disable](#disable-a-plan)
 5. [Add a metered feature](#add-a-metered-feature)
