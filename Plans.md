@@ -1,17 +1,18 @@
 For resource definition check out [Resources](Resources#plan) page.
 
-1. [GET `/plans/`](#list-all-plans)
-2. [POST `/plans/`](#create-plan)
-3. [Update a plan](#update-plan)
-4. [Disable](#disable-a-plan)
+1. [Retrieve all plans](#list-all-plans)
+2. [Create a plan](#create-plan)
+3. [Retrieve a specific plan](#get-plan)
+4. [Update a plan](#update-plan)
+5. [Disable a plan](#disable-a-plan)
 5. [Add a metered feature](#add-a-metered-feature)
 
 ##### List all plans
 By default this will list every existing Plan.
 ```
-GET /plans
+GET /plans/
 ```
-Filters, such as `enabled` and `private`, can be used for better results. Available filters: `name`, `currency`, `enabled`, `private`, `interval`, `product_code`
+Filters, such as `enabled` and `private`, can be used for better results. Available filters: `name`, `currency`, `enabled`, `private`, `interval`, `product_code` and `provider`.
 ```
 GET /plans?enabled=True&private=False
 ```
