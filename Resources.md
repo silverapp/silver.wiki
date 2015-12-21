@@ -61,7 +61,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(string) name`: The name of the provider.
 * `(string) company`: The company issuing the invoice.
 * `(string) flow = 'proforma'`: The flow that will be used for generating invoices. Can be one of the following:
-    * `'proforma'`: First generate a proforma and then generate the corresponding invoice. When chaning the state of the proforma to `paid` automatically generate an invoice.
+    * `'proforma'`: First generate a proforma and then automatically generate the corresponding invoice when the proforma is paid.
     * `'invoice'`: Generate invoices directly and ignore the existence of proformas.
 * `(string) invoice_series = NULL`: The series that will be used on the provider's invoices.
 * `(positive int) invoice_starting_number`: The start value for the auto-generated invoice number.
