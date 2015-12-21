@@ -33,6 +33,7 @@ Resources:
 ##### Metered feature:
 It's a feature of which a number of units can be added during billing cycle. At the end of the billing cycle, it's calculated by multiplying `price_per_unit` and the number of reported units. An example of metered feature is `bandwidth`. A metered feature has the following structure.
 * `(string) name`: The feature name.
+* `(string) unit`: The metered feature's unit.
 * `(positive decimal) price_per_unit = 0.0000`: The price per unit.
 * `(positive decimal) included_units = 0.0000`: The number of included units per plan interval.
 * `(positive decimal) included_units_during_trial = NULL`: The number of included units during the trial period. If this field is empty, it is considered that all the consumed metered features are free. 
