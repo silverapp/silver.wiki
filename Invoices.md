@@ -82,7 +82,7 @@ PATCH /invoices/<invoice-id>
 _NOTE_: Adding an entry is only possible when the invoice is in `draft` state.
 
 <pre>
-POST /invoices/<invoice-id>/entries
+POST /invoices/{invoice-id}/entries
 {
     '<b>description</b>': 'Hydrogen Monthly Subscription for October 2014',
     'unit': 'subscription',
