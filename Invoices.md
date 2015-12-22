@@ -69,17 +69,6 @@ PATCH /invoices/<invoice-id>
     'due_date': '2014-10-06',
     'issue_date': '2014-10-01',
     'customer': 'https://api.example.com/customers/32',
-    'billing_details': {
-        'name': 'John Doe',
-        'company': 'ACME Inc.',
-        'address_1': 'Funny Road no.4',
-        'address_2': null,
-        'country': 'US',
-        'city': 'Wilmington',
-        'state': 'Delaware',
-        'zip_code': 9000,
-        'extra': 'Tax exempt due to XXX'
-    },
     'sales_tax_percent': 24,
     'sales_tax_name': 'VAT',
     'currency': 'USD'
