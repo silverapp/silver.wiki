@@ -55,19 +55,19 @@ POST /plans
 
 ##### Retrieve a plan
 ```
-GET /plans/<plan-id>
+GET /plans/:id
 ```
 
 ##### Update a plan
 Only `name`, `generate_after` and `due_days` are editable through API.
 ```
-PATCH /plans/<plan-id>
+PATCH /plans/:id
 ```
 
 ##### Disable a plan
 Plans cannot be actually deleted through API but only through the admin interface. They can be only disabled by API and this is what the `DELETE` verb should do.
 ```
-DELETE /plans/<plan-id>
+DELETE /plans/:id
 ```
 ##### List all metered features
 ```
@@ -76,7 +76,7 @@ GET /metered-features
 
 ##### List the metered features of a plan
 ```
-GET /plans/<plan-id>/metered-features
+GET /plans/:id/metered-features
 ```
 
 ##### Create a metered feature
