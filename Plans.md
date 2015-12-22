@@ -18,14 +18,14 @@ GET /plans?enabled=True&private=False
 ```
 
 ##### Create a plan
-```
+<pre>
 POST /plans
 {
-    'name': 'Hydrogen',
-    'interval': 'month',
-    'interval_count': 1,
-    'amount': 150,
-    'currency': 'USD',
+    '<b>name</b>': 'Hydrogen',
+    '<b>interval</b>': 'month',
+    '<b>interval_count</b>': 1,
+    '<b>amount</b>': 150,
+    '<b>currency</b>': 'USD',
     'trial_period_days': 15,
     'metered_features': [
         {
@@ -43,13 +43,13 @@ POST /plans
         }
     ],
     'due_days': 10,
-    'generate_after': 86400,
-    'product_code': 'hyd_3g432556g',
+    '<b>generate_after</b>': 86400,
+    '<b>product_code</b>': 'hyd_3g432556g',
     'enabled': true,
     'private': false,
-    'provider': '/providers/1/'
+    '<b>provider</b>': 'www.example.com/providers/2/'
 }
-```
+</pre>
 
 ##### Update a plan
 Only `name`, `generate_after` and `due_days` are editable through API.
@@ -60,7 +60,7 @@ PATCH /plans/:id
 ##### Disable a plan
 Plans cannot be actually deleted through API but only through the admin interface. They can be only disabled by API and this is what the `DELETE` verb should do.
 ```
-DELETE /plans/:id
+DELETE /plans/<plan-id>
 ```
 
 ##### Add a metered feature
