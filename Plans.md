@@ -2,8 +2,8 @@ For resource definition check out [Resources](Resources#plan) page.
 
 1. [Retrieve all plans](#list-all-plans)
 2. [Create a plan](#create-a-plan)
-3. [Retrieve a specific plan](#get-plan)
-4. [Update a plan](#update-plan)
+3. [Retrieve a specific plan](#get-a-plan)
+4. [Update a plan](#update-a-plan)
 5. [Disable a plan](#disable-a-plan)
 6. [List all metered features](#list-metered-features)
 7. [List the metered features of a plan](#list-mf-of-plan)
@@ -52,6 +52,11 @@ POST /plans
     '<b>provider</b>': 'www.example.com/providers/2/'
 }
 </pre>
+
+##### Get a plan
+```
+GET /plans/<plan-id>
+```
 
 ##### Update a plan
 Only `name`, `generate_after` and `due_days` are editable through API.
