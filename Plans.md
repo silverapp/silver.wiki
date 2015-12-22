@@ -5,8 +5,9 @@ For resource definition check out [Resources](Resources#plan) page.
 3. [Retrieve a specific plan](#get-plan)
 4. [Update a plan](#update-plan)
 5. [Disable a plan](#disable-a-plan)
-6. [Retrieve all metered features](#list-metered-features)
-7. [Add a metered feature](#add-a-metered-feature)
+6. [List all metered features](#list-metered-features)
+7. [List the metered features of a plan](#list-mf-of-plan)
+8. [Create a metered feature](#create-mf)
 
 ##### List all plans
 By default this will list every existing Plan.
