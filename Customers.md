@@ -12,7 +12,7 @@ GET /customers
 ```
 Available filtering parameters: `email`, `name`, `company`, `active`, `country`, `sales_tax_name`, `sales_tax_number`.
 ```
-GET /customers?active=True&overdue_by=5
+GET /customers?active=True
 ```
 
 ##### Create a new customer
