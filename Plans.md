@@ -1,7 +1,7 @@
 For resource definition check out [Resources](Resources#plan) page.
 
 1. [Retrieve all plans](#list-all-plans)
-2. [Create a plan](#create-plan)
+2. [Create a plan](#create-a-plan)
 3. [Retrieve a specific plan](#get-plan)
 4. [Update a plan](#update-plan)
 5. [Disable a plan](#disable-a-plan)
