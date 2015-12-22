@@ -35,7 +35,6 @@ POST /customers
     'sales_tax_number': ''
     'consolidated_billing': true
 }
-
 </pre>
 
 ##### Update a customer
