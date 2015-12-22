@@ -35,7 +35,7 @@ PUT /invoices
         'zip_code': 9000,
         'extra': 'Tax exempt due to XXX'
     },
-    'entries': [
+    'invoice_entries': [
         {
             'description': 'Hydrogen Monthly Subscription for October 2014',
             'unit': 'subscription',
