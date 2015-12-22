@@ -81,7 +81,7 @@ PATCH /invoices/<invoice-id>
 ##### Add an entry to an invoice
 _NOTE_: Adding an entry is only possible when the invoice is in `draft` state.
 ```
-PUT /invoices/:id/entries
+PUT /invoices/<invoice-id>/entries
 {
     'description': 'Hydrogen Monthly Subscription for October 2014',
     'unit': 'subscription',
