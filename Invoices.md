@@ -80,19 +80,20 @@ PATCH /invoices/<invoice-id>
 
 ##### Add an entry to an invoice
 _NOTE_: Adding an entry is only possible when the invoice is in `draft` state.
-```
-PUT /invoices/<invoice-id>/entries
+
+<pre>
+POST /invoices/<invoice-id>/entries
 {
-    'description': 'Hydrogen Monthly Subscription for October 2014',
+    '<b>description</b>': 'Hydrogen Monthly Subscription for October 2014',
     'unit': 'subscription',
-    'quantity': 1,
-    'unit_price': 150,
+    '<b>quantity</b>': 1,
+    '<b>unit_price</b>': 150,
     'product_code': 'hydrogen-subscription',
     'start_date': '2014-10-01',
     'end_date': '2014-10-31',
     'prorated': False
 }
-```
+</pre>
 
 ##### Update an entry of an invoice
 _NOTE_: Updating an entry is only possible when the invoice is in `draft` state.
