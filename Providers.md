@@ -48,8 +48,8 @@ POST /providers
 ##### Update a provider
 All the provider's fields are editable. Use PATCH for partial updates and PUT for full updates.
 ```
-PATCH /providers/:id
-PUT /providers/:id
+PATCH /providers/<provider-id>
+PUT /providers/<provider-id>
 ```
 
 ##### Delete a provider
