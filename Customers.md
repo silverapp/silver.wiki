@@ -10,9 +10,7 @@ By default this lists all the customers.
 ```
 GET /customers
 ```
-Specifying the filtering parameter `overdue=true` will narrow the results to all the customers which have overdue invoices. 
-The `overdue_by=X` parameter can be used to list all the customers which have overdue invoices for more than X days. 
-Further filtering can be done by using the following parameters: `email`, `name`, `company`, `active`, `country`, `sales_tax_name`, `sales_tax_number`.
+Available filtering parameters: `email`, `name`, `company`, `active`, `country`, `sales_tax_name`, `sales_tax_number`.
 ```
 GET /customers?active=True&overdue_by=5
 ```
