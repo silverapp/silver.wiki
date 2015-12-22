@@ -23,27 +23,27 @@ GET /providers/<provider-id>/
 ```
 
 ##### Create a new provider
-```
+<pre>
 POST /providers
 {
-    'name': 'Presslabs',
+    '<b>name</b>': 'Presslabs',
     'company': 'Presslabs SRL',
     'email': 'contact@presslabs.com',
-    'address_1': 'Str. Vasile Alecsandri nr. 3, Etaj 3, Ap. 12 Timișoara,',
+    '<b>address_1</b>': 'Str. Vasile Alecsandri nr. 3, Etaj 3, Ap. 12 Timișoara,',
     'address_2': null,
     'country': 'RO',
-    'city': 'Timisoara',
+    '<b>city</b>': 'Timisoara',
     'state': 'Timis',
     'zip_code': 300566,
     'extra': 'This can be used as an additional field to include into billing documents',
     'flow': 'proforma',
-    'invoice_series': 'IS1',
-    'invoice_starting_number': '1',
+    '<b>invoice_series</b>': 'IS1',
+    '<b>invoice_starting_number</b>': '1',
     'proforma_series': 'PS1',
     'proforma_starting_number': '1',
     'default_document_state': 'draft'
 }
-```
+</pre>
 
 ##### Update a provider
 All the provider's fields are editable. Use PATCH for partial updates and PUT for full updates.
