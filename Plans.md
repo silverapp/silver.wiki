@@ -2,7 +2,7 @@ For resource definition check out [Resources](Resources#plan) page.
 
 1. [Retrieve all plans](#list-all-plans)
 2. [Create a plan](#create-a-plan)
-3. [Retrieve a specific plan](#get-a-plan)
+3. [Retrieve a specific plan](#retrieve-a-plan)
 4. [Update a plan](#update-a-plan)
 5. [Disable a plan](#disable-a-plan)
 6. [List all metered features](#list-all-metered-features)
@@ -53,7 +53,7 @@ POST /plans
 }
 </pre>
 
-##### Get a plan
+##### Retrieve a plan
 ```
 GET /plans/<plan-id>
 ```
