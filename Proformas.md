@@ -17,6 +17,9 @@ For resource definition check out [Resources](Resources#proforma) page.
 GET /proformas/
 ```
 
+Available filter parameters: `state`, `number`, `customer_name`, `customer_company`, `provider_name`, `provider_company`, `issue_date`, `due_date`, `paid_date`, `cancel_date`, `currency`, `sales_tax_name`.
+
+
 ##### Retrieve a proforma
 
 ```
