@@ -18,7 +18,7 @@ GET /customers?active=True
 ##### Retrieve a customer
 
 ```
-GET /customers/<customer-id>
+GET /customers/:id
 ```
 
 ##### Create a new customer
@@ -46,12 +46,12 @@ POST /customers
 ##### Update a customer
 All the customer's fields are editable. Use `PATCH` for partial update and `PUT` for full update.
 ```
-PATCH /customers/<customer-id>
-PUT /customers/<customer-id>
+PATCH /customers/:id
+PUT /customers/:id
 ```
 
 ##### Delete a customer
 Customer deletion is actually a soft delete. Deleting a customer automatically cancels that customer's subscriptions.
 ```
-DELETE /customers/<customer-id>
+DELETE /customers/:id
 ```
