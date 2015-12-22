@@ -16,24 +16,24 @@ GET /customers?active=True
 ```
 
 ##### Create a new customer
-```
+<pre>
 POST /customers
 {
     'customer_reference': '5',
-    'name': 'John Doe',
+    '<b>name</b>': 'John Doe',
     'company': 'ACME Inc.',
     'email': 'johndoe@acme.inc',
-    'address_1': 'Funny Road no.4',
+    '<b>address_1</b>': 'Funny Road no.4',
     'address_2': null,
     'country': 'US',
-    'city': 'Wilmington',
+    '<b>city</b>': 'Wilmington',
     'state': 'Delaware',
     'zip_code': 9000,
     'extra': 'Tax exempt due to XXX',
     'sales_tax_percent': 24,
     'sales_tax_name': 'VAT'
 }
-```
+</pre>
 
 ##### Update a customer
 All the customer's fields are editable. Use `PATCH` for partial update and `PUT` for full update.
