@@ -86,6 +86,6 @@ PUT /plans/<plan-id>/metered-features
   "unit": "pounds",
   "price_per_unit": "100",
   "included_units": "2",
-  "product_code": "existing or non-existing product code"
+  "product_code": "Code"
 }
 </pre>
