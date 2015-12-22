@@ -54,7 +54,7 @@ POST /plans
 ##### Update a plan
 Only `name`, `generate_after` and `due_days` are editable through API.
 ```
-PATCH /plans/:id
+PATCH /plans/<plan-id>
 ```
 
 ##### Disable a plan
@@ -65,7 +65,7 @@ DELETE /plans/<plan-id>
 
 ##### Add a metered feature
 ```
-PUT /plans/:id/metered-features
+PUT /plans/<plan-id>/metered-features
 {
     'name': 'Domains',
     'price_per_unit': 35,
