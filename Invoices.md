@@ -1,6 +1,7 @@
 For resource definition check out [Resources](Resources#invoice) page.
 
 1. [List all invoices](#list-all-invoices)
+2. [Retrieve an invoice](#retrieve-an-invoice)
 2. [Create an invoice](#create-an-invoice)
 3. [Update an invoice](#update-an-invoice)
 4. [Add an entry to an invoice](#add-an-entry-to-an-invoice)
@@ -14,6 +15,12 @@ For resource definition check out [Resources](Resources#invoice) page.
 
 ```
 GET /invoices/
+```
+
+##### Retrieve an invoice
+
+```
+GET /invoices/<invoice-id>
 ```
 
 ##### Create an invoice
