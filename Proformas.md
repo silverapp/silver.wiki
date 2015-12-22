@@ -64,13 +64,13 @@ PUT /proformas
 </pre>
 
 ##### Update a proforma
-_NOTE_: Modifying an invoice is only possible when it's in `draft` state. Also, take note that the proforma's state cannot be updated through this method.
+_NOTE_: Modifying a proforma is only possible when it's in `draft` state. Also, take note that the proforma's state cannot be updated through this method.
 
 Use `PATCH` for partial update and `PUT` for full update
 
 ```
-PUT /proforma/:id
-PATCH /proforma/:id
+PUT /proformas/:id
+PATCH /proformas/:id
 {
     'due_date': '2014-10-06',
     'issue_date': '2014-10-01',
@@ -81,8 +81,8 @@ PATCH /proforma/:id
 }
 ```
 
-##### Add an entry to an invoice
-_NOTE_: Adding an entry is only possible when the invoice is in `draft` state.
+##### Add an entry to a proforma
+_NOTE_: Adding an entry is only possible when the proforma is in `draft` state.
 
 <pre>
 POST /proformas/:id/entries
@@ -98,10 +98,10 @@ POST /proformas/:id/entries
 }
 </pre>
 
-##### Update an entry of an invoice
-_NOTE_: Updating an entry is only possible when the invoice is in `draft` state.
+##### Update an entry of a proforma
+_NOTE_: Updating an entry is only possible when the proforma is in `draft` state.
 ```
-PUT /invoices/:id/entries/:entry_id
+PUT /proformas/:id/entries/:entry_id
 {
     'description': 'Hydrogen Monthly Subscription for October 2014',
     'unit': 'subscription',
@@ -114,22 +114,22 @@ PUT /invoices/:id/entries/:entry_id
 }
 ```
 
-##### Delete an entry from an invoice
-_NOTE_: Deleting an entry is only possible when the invoice is in `draft` state.
+##### Delete an entry from a proforma
+_NOTE_: Deleting an entry is only possible when the proforma is in `draft` state.
 ```
-DELETE /invoices/:id/entries/:entry_id
+DELETE /proformas/:id/entries/:entry_id
 ```
 
-##### Issue an invoice
-The invoice must be in the `draft` state.
-Issuing an invoice follows these steps:
-* When `issue_date` is specified, the invoice's `issue_date` is set to this value. If it's not and the invoice has no `issue_date` set, it it set to the current date. 
+##### Issue a proforma
+The proforma must be in the `draft` state.
+Issuing a proforma follows these steps:
+* When `issue_date` is specified, the invoice's `issue_date` is set to this value. If it's not and the proforma has no `issue_date` set, it it set to the current date. 
 * If `due_date` is specified it overwrites the invoice's `due_date`
 * If the invoice has no `billing_details` set, it copies the `billing_details` from the customer. The same goes with `sales_tax_percent` and `sales_tax_name`
 * Sets the invoice status to `issued`
 
 ```
-PATCH /invoices/:id/state
+PATCH /proformas/:id/state
 {
     'state': 'issued',
     'issue_date': '2014-10-01',
@@ -137,11 +137,14 @@ PATCH /invoices/:id/state
 }
 ```
 
-##### Pay an invoice
-The invoice must be in the `issued` state.
-Paying an invoice follows these steps:
+##### Pay a proforma
+The proforma must be in the `issued` state.
+Paying a proforma follows these steps:
 * If `paid_date` is specified, set the invoice `paid_date` to this value, else set the invoice `paid_date` to the current date
-* Sets the invoice status to `paid`
+* Sets the proforma status to `paid`
+
+__NOTE__: if the selected flow is `proforma`, when a proforma is paid, an invoice is issued and transitioned to `paid` state. 
+
 ```
 PATCH /invoices/:id/state
 {
