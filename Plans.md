@@ -84,9 +84,9 @@ PUT /plans/<plan-id>/metered-features
 <pre>
 {
   "name": "Random Metered Feature",
-  "unit": "pounds",
-  "price_per_unit": "100",
-  "included_units": "2",
-  "product_code": "Code"
+  "<b>unit</b>": "pounds",
+  "<b>price_per_unit</b>": "100",
+  "<b>included_units</b>": "2",
+  "<b>product_code</b>": "Code"
 }
 </pre>
