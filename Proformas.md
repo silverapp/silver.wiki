@@ -143,7 +143,7 @@ Paying a proforma follows these steps:
 * If `paid_date` is specified, set the proforma `paid_date` to this value, else set the proforma `paid_date` to the current date
 * Sets the proforma status to `paid`
 
-__NOTE__: if the selected flow is `proforma`, when a proforma is paid, a proforma is issued and transitioned to `paid` state. 
+__NOTE__: if the provider's selected flow is `proforma`, when a proforma is paid, a proforma is issued and transitioned to `paid` state. 
 
 ```
 PATCH /proformas/:id/state
