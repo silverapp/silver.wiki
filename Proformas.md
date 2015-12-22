@@ -123,10 +123,10 @@ DELETE /proformas/:id/entries/:entry_id
 ##### Issue a proforma
 The proforma must be in the `draft` state.
 Issuing a proforma follows these steps:
-* When `issue_date` is specified, the invoice's `issue_date` is set to this value. If it's not and the proforma has no `issue_date` set, it it set to the current date. 
-* If `due_date` is specified it overwrites the invoice's `due_date`
-* If the invoice has no `billing_details` set, it copies the `billing_details` from the customer. The same goes with `sales_tax_percent` and `sales_tax_name`
-* Sets the invoice status to `issued`
+* When `issue_date` is specified, the proforma's `issue_date` is set to this value. If it's not and the proforma has no `issue_date` set, it it set to the current date. 
+* If `due_date` is specified it overwrites the proforma's `due_date`
+* If the proforma has no `billing_details` set, it copies the `billing_details` from the customer. The same goes with `sales_tax_percent` and `sales_tax_name`
+* Sets the proforma status to `issued`
 
 ```
 PATCH /proformas/:id/state
@@ -140,26 +140,26 @@ PATCH /proformas/:id/state
 ##### Pay a proforma
 The proforma must be in the `issued` state.
 Paying a proforma follows these steps:
-* If `paid_date` is specified, set the invoice `paid_date` to this value, else set the invoice `paid_date` to the current date
+* If `paid_date` is specified, set the proforma `paid_date` to this value, else set the proforma `paid_date` to the current date
 * Sets the proforma status to `paid`
 
-__NOTE__: if the selected flow is `proforma`, when a proforma is paid, an invoice is issued and transitioned to `paid` state. 
+__NOTE__: if the selected flow is `proforma`, when a proforma is paid, a proforma is issued and transitioned to `paid` state. 
 
 ```
-PATCH /invoices/:id/state
+PATCH /proformas/:id/state
 {
     'state': 'paid',
     'paid_date': '2014-10-04'
 }
 ```
 
-##### Cancel an invoice
-The invoice must be in the `issued` state.
-Canceling an invoice follows these steps:
-* If `cancel_date` is specified, set the invoice `cancel_date` to this value, else set the invoice `cancel_date` to the current date
-* Sets the invoice status to `paid`
+##### Cancel a proforma
+The proforma must be in the `issued` state.
+Canceling an proforma follows these steps:
+* If `cancel_date` is specified, set the proforma `cancel_date` to this value, else set the proforma `cancel_date` to the current date
+* Sets the proforma status to `paid`
 ```
-PATCH /invoices/:id/state
+PATCH /proformas/:id/state
 {
     'state': 'canceled',
     'cancel_date': '2014-10-04'
