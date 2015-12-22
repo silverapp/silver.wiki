@@ -31,17 +31,6 @@ PUT /invoices
     'issue_date': '2014-10-01',
     '<b>customer</b>': 'https://api.example.com/customers/32',
     '<b>provider</b>': 'https://api.example.com/providers/45',
-    'billing_details': {
-        'name': 'John Doe',
-        'company': 'ACME Inc.',
-        'address_1': 'Funny Road no.4',
-        'address_2': null,
-        'country': 'US',
-        'city': 'Wilmington',
-        'state': 'Delaware',
-        'zip_code': 9000,
-        'extra': 'Tax exempt due to XXX'
-    },
     '<b>invoice_entries</b>': [
         {
             'description': 'Hydrogen Monthly Subscription for October 2014',
