@@ -55,5 +55,5 @@ PUT /providers/<provider-id>
 ##### Delete a provider
 Provider deletion is actually a soft delete.
 ```
-DELETE /providers/:id
+DELETE /providers/<provider-id>
 ```
