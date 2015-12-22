@@ -20,7 +20,7 @@ GET /invoices/
 ##### Retrieve an invoice
 
 ```
-GET /invoices/<invoice-id>
+GET /invoices/{invoice-id}
 ```
 
 ##### Create an invoice
@@ -66,8 +66,8 @@ _NOTE_: Modifying an invoice is only possible when it's in `draft` state. Also, 
 Use `PATCH` for partial update and `PUT` for full update
 
 ```
-PUT /invoices/<invoice-id>
-PATCH /invoices/<invoice-id>
+PUT /invoices/:id
+PATCH /invoices/:id
 {
     'due_date': '2014-10-06',
     'issue_date': '2014-10-01',
@@ -98,7 +98,7 @@ POST /invoices/{invoice-id}/entries
 ##### Update an entry of an invoice
 _NOTE_: Updating an entry is only possible when the invoice is in `draft` state.
 ```
-PUT /invoices/:id/entries/:entry_id
+PUT /invoices/{invoice-id}/entries/{entry-id}
 {
     'description': 'Hydrogen Monthly Subscription for October 2014',
     'unit': 'subscription',
@@ -114,7 +114,7 @@ PUT /invoices/:id/entries/:entry_id
 ##### Delete an entry from an invoice
 _NOTE_: Deleting an entry is only possible when the invoice is in `draft` state.
 ```
-DELETE /invoices/:id/entries/:entry_id
+DELETE /invoices/{invoice-id}/entries/{entry-id}
 ```
 
 ##### Issue an invoice
