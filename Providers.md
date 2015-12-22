@@ -41,7 +41,8 @@ POST /providers
     '<b>invoice_starting_number</b>': '1',
     'proforma_series': 'PS1',
     'proforma_starting_number': '1',
-    'default_document_state': 'draft'
+    'default_document_state': 'draft',
+    'meta': ''
 }
 </pre>
 
