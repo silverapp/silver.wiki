@@ -19,7 +19,7 @@ GET /providers/?company=Presslabs
 ##### List a specific provider
 By default this will list a specific provider.
 ```
-GET /providers/<provider-id>/
+GET /providers/:id/
 ```
 
 ##### Create a new provider
@@ -49,12 +49,12 @@ POST /providers
 ##### Update a provider
 All the provider's fields are editable. Use `PATCH` for partial updates and `PUT` for full updates.
 ```
-PATCH /providers/<provider-id>
-PUT /providers/<provider-id>
+PATCH /providers/:id
+PUT /providers/:id
 ```
 
 ##### Delete a provider
 Provider deletion is actually a soft delete.
 ```
-DELETE /providers/<provider-id>
+DELETE /providers/:id
 ```
