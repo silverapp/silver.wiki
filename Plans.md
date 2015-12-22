@@ -76,12 +76,7 @@ GET /metered-features
 
 ##### List the metered features of a plan
 ```
-PUT /plans/<plan-id>/metered-features
-{
-    'name': 'Domains',
-    'price_per_unit': 35,
-    'included_units': 1
-}
+GET /plans/<plan-id>/metered-features
 ```
 
 ##### Create a metered feature
