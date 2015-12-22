@@ -1,9 +1,9 @@
 For resource definition check out [Resources](Resources#proforma) page.
 
 1. [List all proformas](#list-all-proformas)
-2. [Retrieve an proforma](#retrieve-a-proforma)
-3. [Create an proforma](#create-a-proforma)
-4. [Update an proforma](#update-a-proforma)
+2. [Retrieve a proforma](#retrieve-a-proforma)
+3. [Create a proforma](#create-a-proforma)
+4. [Update a proforma](#update-a-proforma)
 5. [Add an entry to a proforma](#add-an-entry-to-a-proforma)
 7. [Delete an entry from a proforma](#delete-an-entry-from-a-proforma)
 8. [Update an entry of a proforma](#update-an-entry-of-a-proforma)
