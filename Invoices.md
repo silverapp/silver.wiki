@@ -74,8 +74,8 @@ PUT /invoices
 ##### Update an invoice
 _NOTE_: Modifying an invoice is only possible when it's in `draft` state. Also, take note that the invoice state cannot be updated through this method.
 ```
-PUT /invoices/:id
-PATCH /invoices/:id
+PUT /invoices/<invoice-id>
+PATCH /invoices/<invoice-id>
 {
     'due_date': '2014-10-06',
     'issue_date': '2014-10-01',
