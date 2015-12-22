@@ -1,9 +1,10 @@
 For resource definition check out [Resources](Resources#customer) page.
 
 1. [List all customers](#list-all-customers)
-2. [Create new customer](#create-a-new-customer)
-3. [Update a customer](#update-a-customer)
-4. [Delete a customer](#delete-a-customer)
+2. [Retrieve a customer](#retrieve-a-customer)
+3. [Create new customer](#create-a-new-customer)
+4. [Update a customer](#update-a-customer)
+5. [Delete a customer](#delete-a-customer)
 
 ##### List all customers
 By default this lists all the customers.
@@ -13,6 +14,11 @@ GET /customers
 Available filtering parameters: `email`, `name`, `company`, `active`, `country`, `sales_tax_name`, `sales_tax_number`.
 ```
 GET /customers?active=True
+```
+##### Retrieve a customer
+
+```
+GET /customers/<customer-id>
 ```
 
 ##### Create a new customer
