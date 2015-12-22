@@ -5,7 +5,8 @@ For resource definition check out [Resources](Resources#plan) page.
 3. [Retrieve a specific plan](#get-plan)
 4. [Update a plan](#update-plan)
 5. [Disable a plan](#disable-a-plan)
-5. [Add a metered feature](#add-a-metered-feature)
+6. [Retrieve all metered features](#list-metered-features)
+7. [Add a metered feature](#add-a-metered-feature)
 
 ##### List all plans
 By default this will list every existing Plan.
@@ -62,8 +63,11 @@ Plans cannot be actually deleted through API but only through the admin interfac
 ```
 DELETE /plans/<plan-id>
 ```
+##### List all metered features
 
-##### Add a metered feature
+`GET /metered-features/` 
+
+##### List the metered features of a plan
 ```
 PUT /plans/<plan-id>/metered-features
 {
@@ -72,3 +76,16 @@ PUT /plans/<plan-id>/metered-features
     'included_units': 1
 }
 ```
+
+##### Create a metered feature
+
+`POST /metered-features/`
+<pre>
+{
+  "name": "Random Metered Feature",
+  "unit": "pounds",
+  "price_per_unit": "100",
+  "included_units": "2",
+  "product_code": "existing or non-existing product code"
+}
+</pre>
