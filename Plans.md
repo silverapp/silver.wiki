@@ -70,8 +70,9 @@ Plans cannot be actually deleted through API but only through the admin interfac
 DELETE /plans/<plan-id>
 ```
 ##### List all metered features
-
-`GET /metered-features/` 
+```
+GET /metered-features
+```
 
 ##### List the metered features of a plan
 ```
