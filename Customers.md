@@ -31,8 +31,11 @@ POST /customers
     'zip_code': 9000,
     'extra': 'Tax exempt due to XXX',
     'sales_tax_percent': 24,
-    'sales_tax_name': 'VAT'
+    'sales_tax_name': 'VAT',
+    'sales_tax_number': ''
+    'consolidated_billing': true
 }
+
 </pre>
 
 ##### Update a customer
