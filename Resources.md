@@ -137,20 +137,99 @@ Additional fields, specific to a proforma:
 * `(Invoice) invoice = NULL`: The invoice to whom it belongs.
 * `(Proforma) proforma = NULL`: The proforma to whom it belongs. 
 
-##### Offer:
-`Note:` it is not included in the project. At least not for now.
+##### Payment:
+* `customer (FK to Customer)`: The customer that makes the payment.
+* `provider (FK to Provider)`: The provider that receives the payment.
+* `invoice (FK to Invoice, null)`: The invoice on which the payment is based.
+* `proforma (FK to Proforma, null)`: The proforma on which the payment is based.
+* `amount (Decimal)`: The amount to be charged from the customer. Must be lower or equal to the amount on the document.
+* `visible (Boolean, default=True)`: Flag that can be used to hide payments in certain situations.
+* `status (String choices=`[Payment.Status](#paymentstatus)`)`: The state of the payment.
+* `currency (String choices=`pycountry.currencies`, default='USD'): The currency used for billing.
+* `currency_rate_date (Date, null)`: The date of the currency rate.
+* `due_date (Date, null)`: The payment due date. Will preserve the one on the Billing Documents by default.
 
-It aggregates a list of plans which will be associated with a user. If a user does not have an associated offer, (s)he will be able to choose any of the plans that are `enabled=True` and `private=False`.
-* `(plan list) plans`: The list of plans included in the offer.
+###### Payment.Status 
+```
+             unpaid
+            /  ^   \
+          /    |    \
+        /      |     \
+      V        V      \
+canceled <-- pending   /
+               |      /
+               |    /
+               V  V
+               paid
+```
 
-##### Coupon:
-TBA
+---
 
-##### Discount:
-TBA
 
-##### Credits:
-TBA
+##### Payment Method:
+* `payment_processor (PaymentProcessorField)`: The payment processor of the payment method.
+* `customer (FK to Customer)`: The customer that owns the payment method.
+* `added_at (Datetime, autoadd=now)`: Datetime when the payment method was added.
+* `verified_at (Datetime, null, autoadd)`: Datetime when the payment was verified.
+* `data (JSON, null)`: Can store various information. E.g. token that can be used to link the payment method to an external resource / service.
+* `state (String, choices=`[PaymentMethod.State](#paymentmethodstate)`)`: The state of the payment method.
 
-##### add-on feature:
-TBA
+###### PaymentMethod.State
+```
+   uninitialized ---> unverified
+             \         /
+              \       / 
+               V     V
+               enabled <----> disabled
+                    \         /
+                     \       /
+                      V     V
+                      expired
+```
+
+---
+
+
+##### Payment Processor:
+> The base class of a payment processor. Specific payment processors will have to extend this class.
+_This is not a Django Model_
+
+
+* `type (Class constant String, choices=('manual', subclasses-only:['automatic', 'triggered']))`  
+   _**manual** - the processor doesn't handle the payment processing; it happens externally_  
+   _**automatic** - the processor(class) initiates recurring payments with the processor service, updates the payments statuses based on the service's responses / callbacks and may log these responses_  
+   _**triggered** - the processor manually initiates payments, and may implement recurring payments locally if the payment method allows it_   
+
+###### Methods:
+* `charge_payment(payment, payment_method=None)`  
+  _This method will be called whenever the processor should attempt to process the payment using the given payment method._  
+
+   _**Returns** a boolean that describes if the charge attempt was succesful or not._  
+
+* `refund_payment(payment, payment_method=None)`
+
+* `void_payment(payment, payment_method=None)`
+
+* `manage_payment(payment)`
+---
+
+
+##### Processor Manager:
+> Holds a list of all the available [Payment Processors](#payment-processor).  
+It is also responsible for choosing a [Payment Method](#payment-method) and a valid [Payment Processor](#payment-processor) for charging a [Payment](#payment).  
+
+* `processors (Payment Processor list)` - stores the available payment processors.
+
+###### Methods
+* `register(payment_processor, status=('disabled', 'limited', 'enabled'))`  
+  _Adds the `payment_processor` to the `processors` list and also sets the `status` of that specific Payment Processor Class._  
+  _The Payment Processors specified in the Django settings variable `PAYMENT_PROCESSORS` are automatically registered._
+* `process_payment(payment)`
+  _Given a payment, it decides what Payment Method and Processor to use for charging that payment._  
+  _It 
+---
+
+##### Transaction:
+pass
+
+Done
