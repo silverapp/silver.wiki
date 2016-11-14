@@ -13,6 +13,12 @@ Resources:
 11. [Discount](#discount)
 12. [Offer](#offer)
 13. [Add-on feature](#add-on-feature)
+14. [Payment](#payment)
+15. [Payment Method](#payment-method)
+16. [Payment Processor](#payment-processor)
+17. [Processor Manager](#payment-manager)
+18. [Customer Details](#customer-details)
+19. [Transaction](#transaction)
 
 ---
 
@@ -226,10 +232,14 @@ It is also responsible for choosing a [Payment Method](#payment-method) and a va
   _The Payment Processors specified in the Django settings variable `PAYMENT_PROCESSORS` are automatically registered._
 * `process_payment(payment)`
   _Given a payment, it decides what Payment Method and Processor to use for charging that payment._  
-  _It 
 ---
 
 ##### Transaction:
-pass
+* `payment_method (ForeignKey to [Payment Method](#payment-method))`
+* `payment (ForeignKey to [Payment](#payment))`
+* `uuid (UUID, default=uuid.uuid4)`
+* `valid_until (DateTime, null)`
+* `last_access (DateTime, null)`
+* `disabled (Bool, default=False)`
 
 Done
