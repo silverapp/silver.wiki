@@ -50,7 +50,7 @@ POST /customers/<customer_id>/payment_methods/<payment_method>/transactions/
 <pre>
 Payload:
     {
-        "payment_method": "http://127.0.0.1:8000/customers/1/payment_methods/1/",
+        "payment": "http://127.0.0.1:8000/customers/1/payments/16/",
         "valid_until": "2015-10-22T19:50:08"
     }
 Response:
