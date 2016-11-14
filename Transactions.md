@@ -1,8 +1,8 @@
 For resource definition check out [Resources](Resources#transactions) page.
 
 1. [List all transactions](#list-all-transactions)
-2. [Retrieve an transaction](#retrieve-a-specific-transaction)
-3. [Create an transaction](#create-a-transaction)
+2. [Retrieve a transaction](#retrieve-a-specific-transaction)
+3. [Create a transaction](#create-a-transaction)
 
 ##### List all Transactions
 
