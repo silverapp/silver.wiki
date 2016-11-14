@@ -217,6 +217,7 @@ _This is not a Django Model_
 * `void_payment(payment, payment_method=None)`  
 
 * `manage_payment(payment)`  
+
 ---
 
 
@@ -233,6 +234,7 @@ It is also responsible for choosing a [Payment Method](#payment-method) and a va
 * `process_payment(payment)`
   _Given a payment, it decides what Payment Method and Processor to use for charging that payment._  
 ---
+
 
 ##### Transaction:
 * `payment_method (ForeignKey to [Payment Method](#payment-method))`
