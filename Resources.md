@@ -212,11 +212,11 @@ _This is not a Django Model_
 
    _**Returns** a boolean that describes if the charge attempt was succesful or not._  
 
-* `refund_payment(payment, payment_method=None)`
+* `refund_payment(payment, payment_method=None)`  
 
-* `void_payment(payment, payment_method=None)`
+* `void_payment(payment, payment_method=None)`  
 
-* `manage_payment(payment)`
+* `manage_payment(payment)`  
 ---
 
 
