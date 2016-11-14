@@ -1,0 +1,44 @@
+##### Retrieve Transactions
+
+```
+GET /customers/<customer_id>/payment_methods/<payment_method_id>/transactions/
+GET /customers/<customer_id>/transactions/
+```
+
+Available filters: `payment`, `is_usable`
+<pre>
+[
+    {
+        "url": "http://127.0.0.1:8000/customers/1/transactions/d54ba7e0-ee95-4843-b2d8-62cc061bc688/",
+        "payment_method": "http://127.0.0.1:8000/customers/1/payment_methods/1/",
+        "payment": "http://127.0.0.1:8000/customers/1/payments/1/",
+        "is_usable": true,
+        "pay_url": "http://127.0.0.1:8000/pay/d54ba7e0-ee95-4843-b2d8-62cc061bc688/",
+        "valid_until": null
+    },
+    {
+        "url": "http://127.0.0.1:8000/customers/1/transactions/304d53d0-0d9d-48ff-9350-8f309ca22cf9/",
+        "payment_method": "http://127.0.0.1:8000/customers/1/payment_methods/1/",
+        "payment": "http://127.0.0.1:8000/customers/1/payments/1/",
+        "is_usable": false,
+        "pay_url": "http://127.0.0.1:8000/pay/304d53d0-0d9d-48ff-9350-8f309ca22cf9/",
+        "valid_until": null
+    }
+]
+</pre>
+
+##### Retrieve a specific Transaction
+
+```
+GET /customers/<customer_id>/transactions/<transaction_uuid>
+```
+<pre>
+    {
+        "url": "http://127.0.0.1:8000/customers/1/transactions/304d53d0-0d9d-48ff-9350-8f309ca22cf9/",
+        "payment_method": "http://127.0.0.1:8000/customers/1/payment_methods/1/",
+        "payment": "http://127.0.0.1:8000/customers/1/payments/1/",
+        "is_usable": false,
+        "pay_url": "http://127.0.0.1:8000/pay/304d53d0-0d9d-48ff-9350-8f309ca22cf9/",
+        "valid_until": null
+    }
+</pre>
