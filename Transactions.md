@@ -39,6 +39,28 @@ GET /customers/<customer_id>/transactions/<transaction_uuid>
         "payment": "http://127.0.0.1:8000/customers/1/payments/16/",
         "is_usable": false,
         "pay_url": "http://127.0.0.1:8000/pay/304d53d0-0d9d-48ff-9350-8f309ca22cf9/",
-        "valid_until": null
+        "valid_until": "2015-10-22T19:50:08"
+    }
+</pre>
+
+##### Create a Transaction
+```
+POST /customers/<customer_id>/payment_methods/<payment_method>/transactions/
+```
+<pre>
+Payload:
+    {
+        "payment_method": "http://127.0.0.1:8000/customers/1/payment_methods/1/",
+        "valid_until": "2015-10-22T19:50:08"
+    }
+Response:
+    HTTP 201 Created
+    {
+        "url": "http://127.0.0.1:8000/customers/1/transactions/304d53d0-0d9d-48ff-9350-8f309ca22cf9/",
+        "payment_method": "http://127.0.0.1:8000/customers/1/payment_methods/2/",
+        "payment": "http://127.0.0.1:8000/customers/1/payments/16/",
+        "is_usable": false,
+        "pay_url": "http://127.0.0.1:8000/pay/304d53d0-0d9d-48ff-9350-8f309ca22cf9/",
+        "valid_until": "2015-10-22T19:50:08"
     }
 </pre>
