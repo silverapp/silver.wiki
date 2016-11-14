@@ -1,4 +1,10 @@
-##### Retrieve Transactions
+For resource definition check out [Resources](Resources#transactions) page.
+
+1. [List all invoices](#list-all-transactions)
+2. [Retrieve an invoice](#retrieve-a-specific-transaction)
+3. [Create an invoice](#create-a-transaction)
+
+##### List all Transactions
 
 ```
 GET /customers/<customer_id>/payment_methods/<payment_method_id>/transactions/
