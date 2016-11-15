@@ -172,7 +172,7 @@ canceled <-- pending   /
 ---
 
 
-##### Payment Method:
+#### Payment Method:
 * `payment_processor (PaymentProcessorField)`: The payment processor of the payment method.
 * `customer (FK to Customer)`: The customer that owns the payment method.
 * `added_at (Datetime, autoadd=now)`: Datetime when the payment method was added.
@@ -196,15 +196,15 @@ canceled <-- pending   /
 ---
 
 
-##### Payment Processor:
+#### Payment Processor:
 > The base class of a payment processor. Specific payment processors will have to extend this class.
 _This is not a Django Model_
 
 
 * `type (Class constant String, choices=('manual', subclasses-only:['automatic', 'triggered']))`  
-   _**manual** - the processor doesn't handle the payment processing; it happens externally_  
-   _**automatic** - the processor(class) initiates recurring payments with the processor service, updates the payments statuses based on the service's responses / callbacks and may log these responses_  
-   _**triggered** - the processor manually initiates payments, and may implement recurring payments locally if the payment method allows it_   
+   _**manual** - The transactions are initiated by a Silver client. Their status is also verified/managed by a Silver client (e.g admin)._  
+   _**triggered** - The transactions are initiated by a Silver client or triggered by a mechanism within Silver. Their status is verified/managed by the Payment Processor._  
+   _**automatic** - The transactions are initiated by the real Payment Processor services. Their status are managed by the real Payment Processor services, but are synced in Silver by the Payment Processor class._  
 
 ###### Methods:
 * `charge_payment(payment, payment_method=None)`  
@@ -221,22 +221,21 @@ _This is not a Django Model_
 ---
 
 
-##### Processor Manager:
-> Holds a list of all the available [Payment Processors](#payment-processor).  
-It is also responsible for choosing a [Payment Method](#payment-method) and a valid [Payment Processor](#payment-processor) for charging a [Payment](#payment).  
+#### Processor Manager:
+> Holds a list of all the available [Payment Processors](#payment-processor).
 
 * `processors (Payment Processor list)` - stores the available payment processors.
 
 ###### Methods
-* `register(payment_processor, status=('disabled', 'limited', 'enabled'))`  
+* `register(payment_processor, setup_data={})`  
   _Adds the `payment_processor` to the `processors` list and also sets the `status` of that specific Payment Processor Class._  
   _The Payment Processors specified in the Django settings variable `PAYMENT_PROCESSORS` are automatically registered._
-* `process_payment(payment)`
-  _Given a payment, it decides what Payment Method and Processor to use for charging that payment._  
+* `get(payment_processor_name)`
+  _Returns an instance of the payment processor class or raises a `PaymentProcessorManager.DoesNotExist` exception if the payment processor with that name is not found._  
 ---
 
 
-##### Transaction:
+#### Transaction:
 * `payment_method (ForeignKey to [Payment Method](#payment-method))`
 * `payment (ForeignKey to [Payment](#payment))`
 * `uuid (UUID, default=uuid.uuid4)`
