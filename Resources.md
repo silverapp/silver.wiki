@@ -235,7 +235,7 @@ _This is not a Django Model_
 * `all()`
   _Returns a list of all the registered Payment Processors._  
 * `get_choices()`
-  _Returns choices for the PaymentProcessorField_
+  _Returns choices for the PaymentProcessorField_  
 ---
 
 
