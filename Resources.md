@@ -22,7 +22,7 @@ Resources:
 
 ---
 
-##### Plan:
+#### Plan:
 * `(string) name`: Display name of the plan.
 * `(string) interval = 'month'`: One of `day`, `week`, `month` or `year`. The frequency with which a subscription should be billed.
 * `(positive int) interval_count = 1`: The number of intervals (specified in the interval property) between each subscription billing. For example, `interval=month` and `interval_count=3` bills every 3 months.
@@ -36,7 +36,7 @@ Resources:
 * `(ProductCode) product_code`: The product code for this plan.
 * `(Provider) provider`: The provider of the plan.
 
-##### Metered feature:
+#### Metered feature:
 It's a feature of which a number of units can be added during billing cycle. At the end of the billing cycle, it's calculated by multiplying `price_per_unit` and the number of reported units. An example of metered feature is `bandwidth`. A metered feature has the following structure.
 * `(string) name`: The feature name.
 * `(string) unit`: The metered feature's unit.
@@ -45,7 +45,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(positive decimal) included_units_during_trial = NULL`: The number of included units during the trial period. If this field is empty, it is considered that all the consumed metered features are free. 
 * `(ProductCode) product_code`: The product code for this features.
 
-##### Customer:
+#### Customer:
 * `(string) customer_reference`: It's a reference to be passed between silver and clients. It usually points to an account ID.
 * `(positive int) payment_due_days`: Due days for generated invoices.
 * `(hash) billing_details`: An hash consisting of billing information. None are mandatory and all will show up on the invoice.
@@ -63,7 +63,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(string) sales_tax_name = NULL`: Sales tax name (eg. 'sales tax' or 'VAT').
 * `(boolean) consolidated_billing = False`: It indicates if the customer uses consolidated billing.
 
-##### Provider:
+#### Provider:
 * `(string) name`: The name of the provider.
 * `(string) company`: The company issuing the invoice.
 * `(string) flow = 'proforma'`: The flow that will be used for generating invoices. Can be one of the following:
@@ -83,7 +83,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
 * `(string) zip_code`:
 * `(string) extra = NULL`: Extra information to display on the invoice (markdown formatted).
 
-##### Subscription:
+#### Subscription:
 * `(plan) plan`: The plan the customer is subscribed to.
 * `(string) description = NULL`: The subscription's description.
 * `(string) reference = NULL`: The subscription's reference in an external system.
@@ -100,7 +100,7 @@ It's a feature of which a number of units can be added during billing cycle. At 
     * `ended`: The subscription is ended due to upgrade, cancellation or being unpaid.
 * `(BillingLog list) billing_log_entries`: Contains the billing history (dates) of a subscription.
 
-##### Billing document:
+#### Billing document:
 This is fully inherited by [invoice](#invoice) and [proforma](#proforma).
 
 * `(integer) number`: The number of the billing document. It will be generated automatically.
@@ -121,17 +121,17 @@ This is fully inherited by [invoice](#invoice) and [proforma](#proforma).
     * `paid`: The billing document has been paid.
     * `canceled`: The billing document has been canceled.
 
-##### Invoice:
+#### Invoice:
 An invoice is a type of [billing document](#billing-document) and it inherits all the fields found in a billing document.
 Additional fields, specific to an invoice:
 * `(Proforma) proforma = NULL`: The proforma to whom the invoice is associated.
 
-##### Proforma:
+#### Proforma:
 A proforma is a type of [billing document](#billing-document) and it inherits all the fields found in a billing document.
 Additional fields, specific to a proforma:
 * `(Invoice) invoice = NULL`: The invoice to whom the proforma is associated.
 
-##### Document entry:
+#### Document entry:
 * `(string) description`: The billing document's entry description.
 * `(string) unit`: The billing document's entry unit.
 * `(positive decimal) quantity = 1.0000`: The billing document's entry quantity.
@@ -143,7 +143,7 @@ Additional fields, specific to a proforma:
 * `(Invoice) invoice = NULL`: The invoice to whom it belongs.
 * `(Proforma) proforma = NULL`: The proforma to whom it belongs. 
 
-##### Payment:
+#### Payment:
 * `customer (FK to Customer)`: The customer that makes the payment.
 * `provider (FK to Provider)`: The provider that receives the payment.
 * `invoice (FK to Invoice, null)`: The invoice on which the payment is based.
@@ -232,6 +232,10 @@ _This is not a Django Model_
   _The Payment Processors specified in the Django settings variable `PAYMENT_PROCESSORS` are automatically registered._
 * `get(payment_processor_name)`
   _Returns an instance of the payment processor class or raises a `PaymentProcessorManager.DoesNotExist` exception if the payment processor with that name is not found._  
+* `all()`
+  _Returns a list of all the registered Payment Processors._  
+* `get_choices()`
+  _Returns choices for the PaymentProcessorField_
 ---
 
 
