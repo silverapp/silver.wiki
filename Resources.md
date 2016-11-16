@@ -230,12 +230,13 @@ _This is not a Django Model_
 * `register(payment_processor, setup_data={})`  
   _Adds the `payment_processor` to the `processors` list and also sets the `status` of that specific Payment Processor Class._  
   _The Payment Processors specified in the Django settings variable `PAYMENT_PROCESSORS` are automatically registered._
-* `get(payment_processor_name)`
+* `get(payment_processor_name)`  
   _Returns an instance of the payment processor class or raises a `PaymentProcessorManager.DoesNotExist` exception if the payment processor with that name is not found._  
-* `all()`
+* `all()`  
   _Returns a list of all the registered Payment Processors._  
-* `get_choices()`
-  _Returns choices for the PaymentProcessorField_  
+* `get_choices()`  
+  _Returns choices for the PaymentProcessorField_   
+
 ---
 
 
