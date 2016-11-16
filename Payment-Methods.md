@@ -83,7 +83,7 @@ _The `additional_data` field can be only specified for payments with `uninitiali
 
 ##### Transition a Payment Method 
 ```
-POST /customers/<customer_id>/payment_methods/<payment_method_id>/
+PATCH /customers/<customer_id>/payment_methods/<payment_method_id>/
 ```
 <pre>
 Payload:
