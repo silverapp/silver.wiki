@@ -241,6 +241,8 @@ _This is not a Django Model_
 
 
 #### Transaction:
+> It's the relation between a Payment and a Payment Processor. It holds the state of the payment processing and it can be used to initiate the payment processing.
+
 * `payment_method (ForeignKey to `[Payment Method](#payment-method)`)`
 * `payment (ForeignKey to `[Payment](#payment)`)`
 * `uuid (UUID, default=uuid.uuid4)`
