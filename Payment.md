@@ -111,4 +111,4 @@ Response:
         "invoice": "http://127.0.0.1:8000/invoices/1/"
     }
 </pre>
-_The `status` field is the only field that can be modified after the payment's creation. If there is an on-going transaction for this payment, then it cannot be modified._  
+_The `status` field is the only field that can be modified after the payment's creation. If there is an on-going transaction for this payment, then the payment cannot be modified._  
