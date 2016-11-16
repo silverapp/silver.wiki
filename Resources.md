@@ -241,8 +241,8 @@ _This is not a Django Model_
 
 
 #### Transaction:
-* `payment_method (ForeignKey to [Payment Method](#payment-method))`
-* `payment (ForeignKey to [Payment](#payment))`
+* `payment_method (ForeignKey to `[Payment Method](#payment-method)`)`
+* `payment (ForeignKey to `[Payment](#payment)`)`
 * `uuid (UUID, default=uuid.uuid4)`
 * `valid_until (DateTime, null)`
 * `last_access (DateTime, null)`
