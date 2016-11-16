@@ -78,4 +78,4 @@ Response:
     }
 </pre>
 
-_The `additional_data` field can be only specified for payments with `uninitialized` or `unverified` states, when transitioning to a `unverified` or a `enabled` state and will be passed to the Payment Processor's `initialize_unverified` or `initialize_enabled` methods._  
+_The `additional_data` field can be only specified for payments with `uninitialized` or `unverified` states, when transitioning to a `unverified` or a `enabled` state. The `additional_data` field will be passed to the Payment Processor's `initialize_unverified` or `initialize_enabled` methods._  
