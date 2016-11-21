@@ -229,16 +229,16 @@ _This is not a Django Model_
 
 ###### Transaction.State 
 ```
-             unpaid
-            /  ^   \
-          /    |    \
-        /      |     \
-      V        V      \
-canceled <-- pending   /
-               |      /
-               |    /
-               V  V
-               paid
+             unpaid ---------------
+            /  ^                  |
+          /    |                  |
+        /      |                  |
+      V        V                  |
+canceled <-- pending --> failed   |
+               |                  |
+               |                  |
+               V                  |
+               paid <--------------
 ```
 
 Done
