@@ -215,7 +215,7 @@ _This is not a Django Model_
 #### Transaction:
 > It's the relation between a Document and a Payment Method. It holds the state of the payment processing and it can be used to initiate the payment processing.
 
-* `state (String choices=`[Payment.Status](#transactionstate)`)`: The state of the transaction.
+* `state (String choices=`[Transaction.State](#transactionstate)`)`: The state of the transaction.
 * `payment_method (ForeignKey to `[Payment Method](#payment-method)`)`
 * `invoice (ForeignKey to `[Invoice](#invoice)`)`
 * `proforma (ForeignKey to `[Invoice](#proforma)`)`
