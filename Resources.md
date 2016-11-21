@@ -13,12 +13,11 @@ Resources:
 11. [Discount](#discount)
 12. [Offer](#offer)
 13. [Add-on feature](#add-on-feature)
-14. [Payment](#payment)
-15. [Payment Method](#payment-method)
-16. [Payment Processor](#payment-processor)
-17. [Processor Manager](#payment-manager)
-18. [Customer Details](#customer-details)
-19. [Transaction](#transaction)
+14. [Payment Method](#payment-method)
+15. [Payment Processor](#payment-processor)
+16. [Processor Manager](#payment-manager)
+17. [Customer Details](#customer-details)
+18. [Transaction](#transaction)
 
 ---
 
@@ -143,34 +142,7 @@ Additional fields, specific to a proforma:
 * `(Invoice) invoice = NULL`: The invoice to whom it belongs.
 * `(Proforma) proforma = NULL`: The proforma to whom it belongs. 
 
-#### Payment:
-* `customer (FK to Customer)`: The customer that makes the payment.
-* `provider (FK to Provider)`: The provider that receives the payment.
-* `invoice (FK to Invoice, null)`: The invoice on which the payment is based.
-* `proforma (FK to Proforma, null)`: The proforma on which the payment is based.
-* `amount (Decimal)`: The amount to be charged from the customer. Must be lower or equal to the amount on the document.
-* `visible (Boolean, default=True)`: Flag that can be used to hide payments in certain situations.
-* `status (String choices=`[Payment.Status](#paymentstatus)`)`: The state of the payment.
-* `currency (String choices=`pycountry.currencies`, default='USD'): The currency used for billing.
-* `currency_rate_date (Date, null)`: The date of the currency rate.
-* `due_date (Date, null)`: The payment due date. Will preserve the one on the Billing Documents by default.
-
-###### Payment.Status 
-```
-             unpaid
-            /  ^   \
-          /    |    \
-        /      |     \
-      V        V      \
-canceled <-- pending   /
-               |      /
-               |    /
-               V  V
-               paid
-```
-
 ---
-
 
 #### Payment Method:
 * `payment_processor (PaymentProcessorField)`: The payment processor of the payment method.
@@ -241,13 +213,32 @@ _This is not a Django Model_
 
 
 #### Transaction:
-> It's the relation between a Payment and a Payment Method (and therefore a Payment Processor). It holds the state of the payment processing and it can be used to initiate the payment processing.
+> It's the relation between a Document and a Payment Method. It holds the state of the payment processing and it can be used to initiate the payment processing.
 
+* `state (String choices=`[Payment.Status](#transactionstate)`)`: The state of the transaction.
 * `payment_method (ForeignKey to `[Payment Method](#payment-method)`)`
-* `payment (ForeignKey to `[Payment](#payment)`)`
+* `invoice (ForeignKey to `[Invoice](#invoice)`)`
+* `proforma (ForeignKey to `[Invoice](#proforma)`)`
+* `amount (Decimal)`: The amount to be charged from the customer. Must be equal (or lower - not yet implemented) to the amount on the document.
+* `currency (String choices=`pycountry.currencies`, default='USD'): The currency used for billing.
+* `currency_rate_date (Date, null)`: The date of the currency rate.
 * `uuid (UUID, default=uuid.uuid4)`
 * `valid_until (DateTime, null)`
 * `last_access (DateTime, null)`
 * `disabled (Bool, default=False)`
+
+###### Transaction.State 
+```
+             unpaid
+            /  ^   \
+          /    |    \
+        /      |     \
+      V        V      \
+canceled <-- pending   /
+               |      /
+               |    /
+               V  V
+               paid
+```
 
 Done
