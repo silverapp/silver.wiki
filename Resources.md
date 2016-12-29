@@ -162,7 +162,7 @@ Additional fields, specific to a proforma:
                     \         /
                      \       /
                       V     V
-                      expired
+                      removed
 ```
 
 ---
