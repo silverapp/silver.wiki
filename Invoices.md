@@ -15,6 +15,94 @@ For resource definition check out [Resources](Resources#invoice) page.
 
 ```
 GET /invoices/
+{
+    "id": 1,
+    "series": "pl",
+    "number": 1,
+    "provider": "https://api.example.com/providers/1/",
+    "customer": "https://api.example.com/customers/1/",
+    "archived_provider": {
+        "city": "Timisoara",
+        "name": "provider1",
+        "display_email": "random@test.com",
+        "extra": "",
+        "country": "RO",
+        "company": "",
+        "state": "",
+        "meta": null,
+        "address_1": "Random address",
+        "address_2": "",
+        "notification_email": "random@test.com",
+        "zip_code": "",
+        "invoice_series": "pl"
+    },
+    "archived_customer": {
+        "city": "Timisoara",
+        "consolidated_billing": false,
+        "extra": "",
+        "country": "RO",
+        "company": "",
+        "sales_tax_percent": null,
+        "state": "",
+        "meta": null,
+        "address_1": "adresa 1",
+        "address_2": "",
+        "payment_due_days": 5,
+        "sales_tax_number": "",
+        "zip_code": "",
+        "customer_reference": "",
+        "emails": [
+            "[u'[]']"
+        ],
+        "name": "Gigel"
+    },
+    "due_date": "2017-01-04",
+    "issue_date": "2017-01-04",
+    "paid_date": "2017-01-04",
+    "cancel_date": null,
+    "sales_tax_name": "",
+    "sales_tax_percent": null,
+    "currency": "USD",
+    "state": "paid",
+    "proforma": "https://api.example.com/proformas/1/",
+    "invoice_entries": [
+        {
+            "description": "pageviews description",
+            "unit": "pageviews",
+            "unit_price": "10.0000",
+            "quantity": "1000.0000",
+            "total": 10000.0,
+            "total_before_tax": 10000.0,
+            "start_date": null,
+            "end_date": null,
+            "prorated": true,
+            "product_code": "pv"
+        }
+    ],
+    "total": 10000.0,
+    "pdf_url": "https://api.example.com/app_media/documents/provider1/invoices/2017/01/Invoice_pl-1.pdf",
+    "transactions": [
+        {
+            "id": "8eb0e5a2-b5af-406e-9b77-b91a4a995cb5",
+            "url": "https://api.example.com/customers/1/transactions/8eb0e5a2-b5af-406e-9b77-b91a4a995cb5/",
+            "customer": "https://api.example.com/customers/1/",
+            "provider": "https://api.example.com/providers/1/",
+            "amount": "100.00",
+            "currency": "USD",
+            "currency_rate_date": null,
+            "state": "initial",
+            "proforma": null,
+            "invoice": "https://api.example.com/invoices/1/",
+            "can_be_consumed": true,
+            "payment_processor": "https://api.example.com/payment_processors/manual/",
+            "payment_method": "https://api.example.com/customers/1/payment_methods/1/",
+            "pay_url": "https://api.example.com/pay/8eb0e5a2-b5af-406e-9b77-b91a4a995cb5/",
+            "valid_until": null,
+            "success_url": null,
+            "failed_url": null
+        }
+    ]
+}
 ```
 
 Available filter parameters: `state`, `number`, `customer_name`, `customer_company`, `provider_name`, `provider_company`, `issue_date`, `due_date`, `paid_date`, `cancel_date`, `currency`, `sales_tax_name`.
