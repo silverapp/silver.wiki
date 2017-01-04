@@ -24,6 +24,113 @@ Available filter parameters: `state`, `number`, `customer_name`, `customer_compa
 
 ```
 GET /proformas/:id
+{
+    "id": 1,
+    "series": "pl",
+    "number": 1,
+    "provider": "https://api.example.com/providers/1/",
+    "customer": "https://api.example.com/customers/1/",
+    "archived_provider": {
+        "city": "Timisoara",
+        "name": "provider1",
+        "display_email": "random@test.com",
+        "extra": "",
+        "country": "RO",
+        "company": "",
+        "state": "",
+        "meta": null,
+        "address_1": "Random address",
+        "address_2": "",
+        "notification_email": "random@test.com",
+        "zip_code": "",
+        "proforma_series": "pl"
+    },
+    "archived_customer": {
+        "city": "Timisoara",
+        "consolidated_billing": false,
+        "extra": "",
+        "country": "RO",
+        "company": "",
+        "sales_tax_percent": null,
+        "state": "",
+        "meta": null,
+        "address_1": "adresa 1",
+        "address_2": "",
+        "payment_due_days": 5,
+        "sales_tax_number": "",
+        "zip_code": "",
+        "customer_reference": "",
+        "emails": [
+            "[]"
+        ],
+        "name": "Gigel"
+    },
+    "due_date": "2016-12-11",
+    "issue_date": "2016-12-06",
+    "paid_date": null,
+    "cancel_date": null,
+    "sales_tax_name": "",
+    "sales_tax_percent": null,
+    "currency": "USD",
+    "state": "issued",
+    "invoice": null,
+    "proforma_entries": [
+        {
+            "description": "pageviews description",
+            "unit": "pageviews",
+            "unit_price": "10.0000",
+            "quantity": "1000.0000",
+            "total": 10000.0,
+            "total_before_tax": 10000.0,
+            "start_date": null,
+            "end_date": null,
+            "prorated": true,
+            "product_code": "pv"
+        }
+    ],
+    "total": 10000.0,
+    "pdf_url": "https://api.example.com/app_media/documents/provider1/proformas/2016/12/Proforma_pl-1.pdf",
+    "transactions": [
+        {
+            "id": "adbc1b82-f89f-470a-9905-ad154a14764e",
+            "url": "https://api.example.com/customers/1/transactions/adbc1b82-f89f-470a-9905-ad154a14764e/",
+            "customer": "https://api.example.com/customers/1/",
+            "provider": "https://api.example.com/providers/1/",
+            "amount": "10000.00",
+            "currency": "USD",
+            "currency_rate_date": null,
+            "state": "initial",
+            "proforma": "https://api.example.com/proformas/1/",
+            "invoice": null,
+            "can_be_consumed": true,
+            "payment_processor": "https://api.example.com/payment_processors/manual/",
+            "payment_method": "https://api.example.com/customers/1/payment_methods/1/",
+            "pay_url": "https://api.example.com/pay/adbc1b82-f89f-470a-9905-ad154a14764e/",
+            "valid_until": null,
+            "success_url": null,
+            "failed_url": null
+        },
+        {
+            "id": "d4ac558e-5e6f-460d-b89b-b5484f61d363",
+            "url": "https://api.example.com/customers/1/transactions/d4ac558e-5e6f-460d-b89b-b5484f61d363/",
+            "customer": "https://api.example.com/customers/1/",
+            "provider": "https://api.example.com/providers/1/",
+            "amount": "100.00",
+            "currency": "USD",
+            "currency_rate_date": null,
+            "state": "initial",
+            "proforma": "https://api.example.com/proformas/1/",
+            "invoice": null,
+            "can_be_consumed": true,
+            "payment_processor": "https://api.example.com/payment_processors/braintree/",
+            "payment_method": "https://api.example.com/customers/1/payment_methods/2/",
+            "pay_url": "https://api.example.com/pay/d4ac558e-5e6f-460d-b89b-b5484f61d363/",
+            "valid_until": null,
+            "success_url": null,
+            "failed_url": null
+        }
+    ]
+}
 ```
 
 ##### Create a proforma
